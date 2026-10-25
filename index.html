@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samay Chakra: the time cycle of rāgas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFF4;
+  --surface:#FFFFFF;
+  --ink:#1E2240;
+  --ink-soft:#4B5072;
+  --rule:#C9CDDB;
+  --accent:#C27A12;
+  --focus:#2F5BD3;
+  --needle:#1E2240;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14172B;
+    --surface:#1D2140;
+    --ink:#E9EBF5;
+    --ink-soft:#AEB3D0;
+    --rule:#3A3F66;
+    --accent:#F0B24A;
+    --focus:#8FB0FF;
+    --needle:#F4F1FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14172B;
+  --surface:#1D2140;
+  --ink:#E9EBF5;
+  --ink-soft:#AEB3D0;
+  --rule:#3A3F66;
+  --accent:#F0B24A;
+  --focus:#8FB0FF;
+  --needle:#F4F1FF;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hind", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-size:17px;
+  line-height:1.6;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+header h1{
+  font-family:"Yatra One","Hind",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(2.4rem,6vw,3.8rem);
+  line-height:1.05;
+  margin:0 0 .4rem;
+  letter-spacing:.01em;
+}
+header p{margin:0;max-width:60ch;color:var(--ink-soft);font-size:1.08rem}
+
+.stage{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:2.5rem;
+  align-items:start;
+  margin-top:2rem;
+}
+.wheel-box{position:relative;max-width:560px;width:100%;margin:0 auto}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.wedge{cursor:pointer;transition:opacity .2s}
+.wedge:focus{outline:none}
+.wedge-outline{fill:none;stroke:var(--bg);stroke-width:2;pointer-events:none}
+.sel-outline{fill:none;stroke:var(--ink);stroke-width:3.5;pointer-events:none}
+.focus-outline{fill:none;stroke:var(--focus);stroke-width:3;stroke-dasharray:6 4;pointer-events:none}
+.raga-label{font-family:"Hind",sans-serif;font-size:11.5px;font-weight:500;pointer-events:none}
+.hour-label{font-family:"Hind",sans-serif;font-size:12px;fill:var(--ink-soft)}
+.center-now{font-family:"Hind",sans-serif;font-size:11px;fill:var(--ink-soft)}
+.center-title{font-family:"Yatra One","Hind",serif;font-size:15px;fill:var(--ink)}
+.half-label{font-family:"Hind",sans-serif;font-size:11px;fill:var(--ink-soft)}
+.marker circle{stroke-width:2}
+.marker text{font-family:"Hind",sans-serif;font-size:11px;font-weight:600}
+
+.tip{
+  position:absolute;
+  pointer-events:none;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--rule);
+  border-radius:6px;
+  padding:.55rem .75rem .6rem;
+  max-width:240px;
+  font-size:.9rem;
+  line-height:1.4;
+  box-shadow:0 6px 18px rgba(20,23,43,.18);
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity .12s, transform .12s;
+  z-index:5;
+}
+.tip.show{opacity:1;transform:none}
+.tip b{display:block;font-weight:600}
+.tip .t{color:var(--ink-soft);font-size:.82rem}
+.tip .r{margin-top:.25rem}
+
+.panel{min-height:420px}
+.panel h2{
+  font-family:"Yatra One","Hind",serif;
+  font-weight:400;
+  font-size:2rem;
+  line-height:1.15;
+  margin:0;
+}
+.panel .hindi{font-size:1.05rem;color:var(--ink-soft);margin:.15rem 0 0}
+.panel .when{display:inline-block;margin-top:.6rem;padding:.1rem .55rem;border-radius:4px;font-weight:600;font-size:.95rem}
+.panel p{max-width:62ch}
+.panel h3{font-size:1rem;font-weight:600;margin:1.5rem 0 .3rem}
+.ragas{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.3rem 0 0;list-style:none}
+.ragas button{border:1px solid var(--rule);border-radius:999px;padding:.1rem .75rem;font:inherit;font-size:.95rem;background:none;color:var(--ink);cursor:pointer}
+.ragas button:hover{border-color:var(--ink)}
+.ragas button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:.88rem;color:var(--ink-soft);margin:.1rem 0 0}
+.swara{
+  background:var(--surface);
+  border-left:4px solid var(--accent);
+  padding:.7rem .9rem;
+  margin-top:.4rem;
+  border-radius:0 6px 6px 0;
+}
+.swara .line{font-size:1.15rem;letter-spacing:.06em}
+.swara .lab{font-size:.85rem;color:var(--ink-soft)}
+.legend{font-size:.85rem;color:var(--ink-soft);margin-top:.35rem}
+.panel-anim{animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.back{
+  margin-top:1.5rem;
+  background:none;border:1px solid var(--rule);color:var(--ink);
+  font:inherit;font-size:.95rem;padding:.35rem .9rem;border-radius:6px;cursor:pointer;
+}
+.back:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.rules{
+  margin-top:3.5rem;
+  border-top:1px solid var(--rule);
+  padding-top:2rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.75rem 2.5rem;
+}
+.rules h2{
+  grid-column:1/-1;
+  font-family:"Yatra One","Hind",serif;font-weight:400;font-size:1.6rem;margin:0;
+}
+.rules p{margin:.2rem 0 0;color:var(--ink-soft)}
+.rules h3{margin:0;font-size:1.02rem;font-weight:600}
+footer{margin-top:3rem;font-size:.88rem;color:var(--ink-soft);max-width:75ch}
+footer a{color:var(--ink)}
+footer ul{padding-left:1.1rem;margin:.4rem 0 0}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;gap:1.5rem}
+  .panel{min-height:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .tip,.wedge{transition:none}
+  .panel-anim{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Samay Chakra</h1>
+    <p>In Hindustani music, every rāga belongs to a part of the day. The cycle has eight prahars of about three hours each, counted from 6 AM. Point at a prahar for a quick look, or tap it to read more.</p>
+  </header>
+
+  <div class="stage">
+    <div class="wheel-box" id="wheelBox">
+      <svg id="wheel" viewBox="-230 -230 460 460" role="group" aria-label="The eight prahars of the day and night"></svg>
+      <div class="tip" id="tip" role="status" aria-live="polite"></div>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <section class="rules">
+    <h2>A few words you’ll see</h2>
+    <div>
+      <h3>Rāga</h3>
+      <p>A melodic framework: a set of notes plus rules for how to move between them. Each rāga has its own mood, and musicians improvise within it.</p>
+    </div>
+    <div>
+      <h3>Prahar</h3>
+      <p>One of the eight parts of the day and night, each about three hours long, counted from 6 AM.</p>
+    </div>
+    <div>
+      <h3>Swaras</h3>
+      <p>The seven notes: Sa, Re, Ga, Ma, Pa, Dha and Ni, a bit like do, re, mi in Western music. Sa is the home note that everything returns to.</p>
+    </div>
+    <div>
+      <h3>Shuddh, komal and tivra</h3>
+      <p>Shuddh means natural. Komal means flattened (slightly lower) and can apply to Re, Ga, Dha and Ni. Tivra means sharpened (slightly higher) and applies only to Ma.</p>
+    </div>
+    <div>
+      <h3>Aroh and avroh</h3>
+      <p>How a rāga goes up and comes down. They are its skeleton; the real character comes from how the notes are used.</p>
+    </div>
+    <div>
+      <h3>Thāt</h3>
+      <p>A parent scale. Bhatkhande grouped most rāgas into ten thāts, so rāgas in the same family share their notes.</p>
+    </div>
+    <div>
+      <h3>Sandhi prakāsh</h3>
+      <p>Literally “the light of the meeting”: the twilights of dawn and sunset, and the rāgas that belong to them.</p>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>How the notes point to a time</h2>
+    <div>
+      <h3>Twilight ragas lean on komal Re</h3>
+      <p>Ragas for dawn and sunset (sandhi prakāsh) often use a flattened Re, and often a flattened Dha too. That half-lit colour is shared by both twilights, which is why listeners sometimes mix up dawn and dusk ragas.</p>
+    </div>
+    <div>
+      <h3>Tivra Ma signals evening</h3>
+      <p>Bhatkhande saw Ma as a signpost between day and night. The sharpened Ma (tivra Ma) becomes common as the day turns towards evening, in ragas like Multani, Marwa and Yaman.</p>
+    </div>
+    <div>
+      <h3>Where the main note sits</h3>
+      <p>Ragas whose main note (vādī) lies in the lower half of the octave are generally sung from noon to midnight. Ragas centred in the upper half are generally sung from midnight to noon.</p>
+    </div>
+    <div>
+      <h3>Emphasis matters too</h3>
+      <p>Bhupali (evening) and Deshkar (morning) use the same notes going up and down. What separates them is which notes they dwell on. So the scale alone does not always decide the time.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>This page is a free guide for anyone curious about how Hindustani music links rāgas to the time of day. No background in music is needed. Charts of rāga times differ between sources and traditions, and the times here follow common Bhatkhande-style charts, so treat them as a starting point rather than strict rules.</p>
+    <ul>
+      <li>V. N. Bhatkhande, <i>Kramik Pustak Mālikā</i>, Parts 1 to 4.</li>
+      <li>D. Clarke (2024), <a href="https://doi.org/10.11647/OBP.0313"><i>Rāgs Around the Clock</i></a>, Open Book Publishers.</li>
+      <li>N. Shyam and S. Pandit (2024), Time theory of ragas in North Indian classical music: a pilot study, <i>Sangeet Galaxy</i> 13(2).</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+const PRAHARS = [
+  {
+    id:"day-1", name:"1st prahar of the day", hindi:"दिन का पहला प्रहर",
+    start:6, end:9, time:"6 to 9 AM",
+    fill:"#F2C3A6", text:"#3A2418",
+    short:"Dawn and early morning. Calm, devotional, unhurried.",
+    ragas:["Bhairav","Ahir Bhairav","Ramkali","Bilawal"],
+    body:[
+      "The day opens with the dawn twilight. Ragas here are meant to feel still and prayerful, matching first light.",
+      "Many dawn ragas lean on komal Re and komal Dha, often sung with a slow oscillation that gives them a soft, half-lit colour. As the light grows, brighter ragas like Bilawal, which uses only natural notes, take over."
+    ],
+    example:{raga:"Bhairav", aroh:"S r G M P d N Ṡ", avroh:"Ṡ N d P M G r S"}
+  },
+  {
+    id:"day-2", name:"2nd prahar of the day", hindi:"दिन का दूसरा प्रहर",
+    start:9, end:12, time:"9 AM to 12 noon",
+    fill:"#F5E0A3", text:"#3A2F12",
+    short:"Late morning. Serious, inward, full daylight.",
+    ragas:["Todi","Jaunpuri","Asavari","Deshkar"],
+    body:[
+      "With the sun fully up, the mood turns serious and reflective. Todi, one of the major ragas of this time, is known for its pathos.",
+      "Several late-morning ragas use komal Ga and komal Dha, which gives them a grave, inward colour. Deshkar uses the same notes as the evening raga Bhupali but dwells on Dha and the upper half of the octave, which is enough to make it a morning raga."
+    ],
+    example:{raga:"Todi", aroh:"S r g M′ P d N Ṡ", avroh:"Ṡ N d P M′ g r S"}
+  },
+  {
+    id:"day-3", name:"3rd prahar of the day", hindi:"दिन का तीसरा प्रहर",
+    start:12, end:15, time:"12 noon to 3 PM",
+    fill:"#9FCFEC", text:"#10283A",
+    short:"Midday. Bright, open, energetic.",
+    ragas:["Brindavani Sarang","Shuddh Sarang","Gaud Sarang"],
+    body:[
+      "The hottest part of the day belongs to the Sarang family. These ragas tend to be bright and direct, like the full sun.",
+      "Brindavani Sarang leaves out Ga and Dha completely and moves between Re, Ma and Pa, which gives it an open, airy sound. Bhimpalasi is placed in this prahar by some charts and in the late afternoon by others."
+    ],
+    example:{raga:"Brindavani Sarang", aroh:"Ṇ S R M P N Ṡ", avroh:"Ṡ n P M R S"}
+  },
+  {
+    id:"day-4", name:"4th prahar of the day", hindi:"दिन का चौथा प्रहर",
+    start:15, end:18, time:"3 to 6 PM",
+    fill:"#EFAE5B", text:"#3A2208",
+    short:"Late afternoon. Warm, romantic, the day starts to turn.",
+    ragas:["Multani","Madhuvanti","Patdeep"],
+    body:[
+      "As the light softens, the ragas start preparing for evening.",
+      "Bhatkhande treats Multani as a bridge raga (paramel-praveshak). Its tivra Ma and its komal Ga and Dha lead the day away from the afternoon ragas and towards the sunset ragas. Ragas of this prahar often carry both a late-afternoon warmth and a hint of twilight."
+    ],
+    example:{raga:"Multani", aroh:"Ṇ S g M′ P N Ṡ", avroh:"Ṡ N d P M′ g r S"}
+  },
+  {
+    id:"night-1", name:"1st prahar of the night", hindi:"रात का पहला प्रहर",
+    start:18, end:21, time:"6 to 9 PM",
+    fill:"#C6607C", text:"#FFFFFF",
+    short:"Sunset and evening. Solemn at dusk, then romantic and devotional.",
+    ragas:["Puriya Dhanashri","Marwa","Yaman","Bhupali"],
+    body:[
+      "Sunset is the second twilight of the cycle. Sunset ragas such as Marwa and Puriya Dhanashri combine komal Re with tivra Ma, which creates a restless, solemn feeling as the light fades.",
+      "Once evening settles, ragas like Yaman and Bhupali take over. Bhupali is linked with peace and tranquillity (shānt ras)."
+    ],
+    example:{raga:"Yaman", aroh:"Ṇ R G M′ D N Ṡ", avroh:"Ṡ N D P M′ G R S"}
+  },
+  {
+    id:"night-2", name:"2nd prahar of the night", hindi:"रात का दूसरा प्रहर",
+    start:21, end:24, time:"9 PM to 12 midnight",
+    fill:"#4B5190", text:"#FFFFFF",
+    short:"Night. Gentle, romantic, settling down.",
+    ragas:["Bihag","Desh","Khamaj"],
+    body:[
+      "The second prahar of the night is a relaxed, romantic time.",
+      "Many ragas here use mostly natural notes. They get their night character from emphasis and phrasing rather than from flattened notes. Bihag dwells on Ga and Ni and only touches tivra Ma lightly, in phrases like P M′ G M G."
+    ],
+    example:{raga:"Bihag", aroh:"Ṇ S G M P N Ṡ", avroh:"Ṡ N D P M G R S"}
+  },
+  {
+    id:"night-3", name:"3rd prahar of the night", hindi:"रात का तीसरा प्रहर",
+    start:24, end:27, time:"12 midnight to 3 AM",
+    fill:"#252955", text:"#FFFFFF",
+    short:"Midnight. Deep, grave, meditative.",
+    ragas:["Malkauns","Darbari Kanada","Bageshri","Chandrakauns"],
+    body:[
+      "Midnight ragas are often slow and weighty, built for the stillest part of the night.",
+      "Many of them use komal Ga, Dha and Ni. Darbari Kanada is known for its slow oscillations on komal Ga and Dha, and Malkauns uses only five notes, with no Re or Pa."
+    ],
+    example:{raga:"Malkauns", aroh:"S g M d n Ṡ", avroh:"Ṡ n d M g S"}
+  },
+  {
+    id:"night-4", name:"4th prahar of the night", hindi:"रात का चौथा प्रहर",
+    start:27, end:30, time:"3 to 6 AM",
+    fill:"#6C5C9C", text:"#FFFFFF",
+    short:"Before dawn. Quiet, yearning, waiting for light.",
+    ragas:["Lalit","Sohini","Paraj"],
+    body:[
+      "The last prahar of the night leads back into dawn, closing the cycle.",
+      "Lalit, a well-known pre-dawn raga, places both forms of Ma side by side and leaves out Pa, which gives it an unsettled, longing feel. Sohini is bright and climbs into the upper octave as the night ends."
+    ],
+    example:{raga:"Lalit", notes:"komal Re, both Ma (shuddh and tivra), no Pa"}
+  }
+];
+
+const SWARAS = {
+  "Bhairav":{aroh:"S r G M P d N Ṡ", avroh:"Ṡ N d P M G r S", notes:"Komal Re and Dha are sung with a slow oscillation."},
+  "Ahir Bhairav":{aroh:"S r G M P D n Ṡ", avroh:"Ṡ n D P M G r S", notes:"Bhairav in the lower half, Kafi-like komal Ni in the upper half."},
+  "Ramkali":{notes:"Bhairav’s notes, plus tivra Ma and komal Ni in descending phrases."},
+  "Bilawal":{aroh:"S R G M P D N Ṡ", avroh:"Ṡ N D P M G R S", notes:"All natural notes."},
+  "Todi":{aroh:"S r g M′ P d N Ṡ", avroh:"Ṡ N d P M′ g r S", notes:"Pa is used sparingly."},
+  "Jaunpuri":{aroh:"S R M P d n Ṡ", avroh:"Ṡ n d P M g R S", notes:"Ga is skipped going up."},
+  "Asavari":{aroh:"S R M P d Ṡ", avroh:"Ṡ n d P M g R S", notes:"Ga and Ni are skipped going up."},
+  "Deshkar":{aroh:"S R G P D Ṡ", avroh:"Ṡ D P G R S", notes:"Same notes as Bhupali, but it dwells on Dha and the upper half."},
+  "Brindavani Sarang":{aroh:"Ṇ S R M P N Ṡ", avroh:"Ṡ n P M R S", notes:"No Ga or Dha; natural Ni going up, komal Ni coming down."},
+  "Shuddh Sarang":{notes:"Uses both Ma and moves mainly around Re, Ma and Pa, with Ga left out."},
+  "Gaud Sarang":{notes:"Zig-zag (vakra) phrases on natural notes, with a touch of tivra Ma."},
+  "Multani":{aroh:"Ṇ S g M′ P N Ṡ", avroh:"Ṡ N d P M′ g r S", notes:"Re and Dha are skipped going up."},
+  "Madhuvanti":{aroh:"Ṇ S g M′ P N Ṡ", avroh:"Ṡ N D P M′ g R S", notes:"Komal Ga with tivra Ma; Re and Dha stay natural."},
+  "Patdeep":{aroh:"Ṇ S g M P N Ṡ", avroh:"Ṡ N D P M g R S", notes:"Komal Ga with natural Ni."},
+  "Puriya Dhanashri":{aroh:"Ṇ r G M′ P d N Ṡ", avroh:"Ṡ N d P M′ G r S", notes:"Komal Re and Dha with tivra Ma."},
+  "Marwa":{aroh:"S r G M′ D N Ṡ", avroh:"Ṡ N D M′ G r S", notes:"No Pa."},
+  "Yaman":{aroh:"Ṇ R G M′ D N Ṡ", avroh:"Ṡ N D P M′ G R S", notes:"Pa is usually skipped going up."},
+  "Bhupali":{aroh:"S R G P D Ṡ", avroh:"Ṡ D P G R S", notes:"Five notes, no Ma or Ni; it dwells on Ga."},
+  "Bihag":{aroh:"Ṇ S G M P N Ṡ", avroh:"Ṡ N D P M G R S", notes:"Touches tivra Ma lightly, as in P M′ G M G."},
+  "Desh":{aroh:"S R M P N Ṡ", avroh:"Ṡ n D P M G R S", notes:"Natural Ni going up, komal Ni coming down."},
+  "Khamaj":{aroh:"S G M P D N Ṡ", avroh:"Ṡ n D P M G R S", notes:"Re is skipped going up; komal Ni coming down."},
+  "Malkauns":{aroh:"S g M d n Ṡ", avroh:"Ṡ n d M g S", notes:"Five notes, no Re or Pa."},
+  "Darbari Kanada":{aroh:"Ṇ S R g M P d n Ṡ", avroh:"Ṡ d n P M P g M R S", notes:"Slow oscillation (andolan) on komal Ga and Dha."},
+  "Bageshri":{aroh:"Ṇ S g M D n Ṡ", avroh:"Ṡ n D M g R S", notes:"Pa is used only lightly."},
+  "Chandrakauns":{aroh:"S g M d N Ṡ", avroh:"Ṡ N d M g S", notes:"Like Malkauns, but with natural Ni."},
+  "Lalit":{notes:"Komal Re and Dha, both Ma side by side, and no Pa."},
+  "Sohini":{aroh:"S G M′ D N Ṡ", avroh:"Ṡ N D G M′ D G r S", notes:"No Pa; centred in the upper octave."},
+  "Paraj":{notes:"Purvi family: komal Re and Dha with both Ma, sung mostly in the upper octave."}
+};
+function swaraHTML(name){
+  const s = SWARAS[name];
+  if (!s) return "";
+  if (!s.aroh) return `<div class="swara"><div class="lab">${name}</div><div class="line" style="letter-spacing:0;font-size:1.02rem">${s.notes}</div></div>`;
+  return `<div class="swara"><div class="lab">${name}, going up</div><div class="line">${s.aroh}</div><div class="lab" style="margin-top:.35rem">${name}, coming down</div><div class="line">${s.avroh}</div>${s.notes ? `<div class="lab" style="margin-top:.45rem">${s.notes}</div>` : ""}</div>`;
+}
+
+const R = 170, r = 80;
+const svg = document.getElementById("wheel");
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+const box = document.getElementById("wheelBox");
+const panel = document.getElementById("panel");
+let selected = null;
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+
+function pt(rad, t){
+  const a = (t - 12) * 15 * Math.PI / 180;
+  return [rad * Math.sin(a), -rad * Math.cos(a)];
+}
+function wedgePath(t0, t1, ro, ri){
+  const [x0,y0] = pt(ro,t0), [x1,y1] = pt(ro,t1);
+  const [x2,y2] = pt(ri,t1), [x3,y3] = pt(ri,t0);
+  return `M${x0},${y0} A${ro},${ro} 0 0 1 ${x1},${y1} L${x2},${y2} A${ri},${ri} 0 0 0 ${x3},${y3} Z`;
+}
+function el(name, attrs, parent){
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(e);
+  return e;
+}
+
+// wedges
+const wedges = {};
+PRAHARS.forEach((p, i) => {
+  const g = el("g", {});
+  const path = el("path", {
+    d: wedgePath(p.start, p.end, R, r),
+    fill: p.fill,
+    class: "wedge",
+    tabindex: "0",
+    role: "button",
+    "aria-label": `${p.name}, ${p.time}. ${p.short}`
+  }, g);
+  el("path", {d: wedgePath(p.start, p.end, R, r), class: "wedge-outline"}, g);
+  const mid = (p.start + p.end) / 2;
+  const names = p.ragas.slice(0, 2);
+  const [cx, cy] = pt(122, mid);
+  names.forEach((n, k) => {
+    const x = cx, y = cy + (names.length === 1 ? 0 : (k === 0 ? -8 : 8));
+    const t = el("text", {x, y, "text-anchor":"middle", "dominant-baseline":"middle", class:"raga-label", fill:p.text}, g);
+    t.textContent = n.length > 14 ? n.split(" ")[0] : n;
+  });
+  wedges[p.id] = {path, g, p};
+
+  path.addEventListener("mouseenter", e => { if (!coarse) showTip(p, e); });
+  path.addEventListener("mousemove", e => { if (!coarse) moveTip(e); });
+  path.addEventListener("mouseleave", hideTip);
+  path.addEventListener("focus", () => showTipAt(p));
+  path.addEventListener("blur", hideTip);
+  path.addEventListener("click", () => { hideTip(); select(p.id); });
+  path.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); select(p.id); }
+  });
+});
+
+
+// hour labels
+[[6,"6 AM"],[9,"9 AM"],[12,"Noon"],[15,"3 PM"],[18,"6 PM"],[21,"9 PM"],[24,"Midnight"],[27,"3 AM"]].forEach(([t, lab]) => {
+  const [x, y] = pt(R + 22, t);
+  const txt = el("text", {x, y, "text-anchor":"middle", "dominant-baseline":"middle", class:"hour-label"});
+  txt.textContent = lab;
+  const [a,b] = pt(R + 2, t), [c,d] = pt(R + 9, t);
+  el("line", {x1:a, y1:b, x2:c, y2:d, stroke:"var(--rule)", "stroke-width":1.5});
+});
+
+// selection + focus outline layers
+const selOutline = el("path", {class:"sel-outline", d:""});
+
+// centre
+el("circle", {cx:0, cy:0, r:r-2, fill:"var(--surface)"});
+const nowLab = el("text", {x:0, y:-14, "text-anchor":"middle", class:"center-now"});
+nowLab.textContent = "Right now it is the";
+const nowTitle1 = el("text", {x:0, y:6, "text-anchor":"middle", class:"center-title"});
+const nowTitle2 = el("text", {x:0, y:26, "text-anchor":"middle", class:"center-title"});
+
+// needle
+const needle = el("g", {"pointer-events":"none"});
+const needleLine = el("line", {stroke:"var(--needle)", "stroke-width":2.5, "stroke-linecap":"round"}, needle);
+const needleDot = el("circle", {r:5, fill:"var(--needle)", stroke:"var(--bg)", "stroke-width":2}, needle);
+
+function prahar(hour){
+  const h = hour < 6 ? hour + 24 : hour;
+  return PRAHARS.find(p => h >= p.start && h < p.end);
+}
+function updateNow(){
+  const d = new Date();
+  const h = d.getHours() + d.getMinutes() / 60;
+  const [x1,y1] = pt(r + 4, h), [x2,y2] = pt(R + 6, h);
+  needleLine.setAttribute("x1", x1); needleLine.setAttribute("y1", y1);
+  needleLine.setAttribute("x2", x2); needleLine.setAttribute("y2", y2);
+  needleDot.setAttribute("cx", x2); needleDot.setAttribute("cy", y2);
+  const p = prahar(h);
+  const parts = p.name.split(" of the ");
+  nowTitle1.textContent = parts[0];
+  nowTitle2.textContent = "of the " + parts[1];
+}
+updateNow();
+setInterval(updateNow, 60000);
+
+// tooltip
+function tipHTML(p){
+  return `<b>${p.name}</b><span class="t">${p.time}</span><div class="r">${p.short}</div><div class="t" style="margin-top:.25rem">${p.ragas.slice(0,3).join(", ")}</div>`;
+}
+function showTip(p, e){ tip.innerHTML = tipHTML(p); tip.classList.add("show"); moveTip(e); }
+function moveTip(e){
+  const b = box.getBoundingClientRect();
+  let x = e.clientX - b.left + 14, y = e.clientY - b.top + 14;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > b.width) x = e.clientX - b.left - w - 14;
+  if (y + h > b.height) y = e.clientY - b.top - h - 14;
+  tip.style.left = Math.max(0, x) + "px";
+  tip.style.top = Math.max(0, y) + "px";
+}
+function showTipAt(p){
+  tip.innerHTML = tipHTML(p);
+  tip.classList.add("show");
+  const b = box.getBoundingClientRect();
+  const [x, y] = pt(R * 0.7, (p.start + p.end) / 2);
+  const scale = b.width / 460;
+  let left = (x + 230) * scale, top = (y + 230) * scale;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  left = Math.min(Math.max(0, left - w / 2), b.width - w);
+  top = Math.min(Math.max(0, top - h - 10), b.height - h);
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+function hideTip(){ tip.classList.remove("show"); }
+
+// panel
+function intro(){
+  panel.innerHTML = `
+    <div class="panel-anim">
+      <h2>A day in eight parts</h2>
+      <p>Samay Chakra, the cycle of time, is the Hindustani idea that each rāga has a proper time of day. Musicians have long believed a rāga makes its strongest impression when it is heard at that time.</p>
+      <p>The upper half of the wheel is the day and the lower half is the night. Twice a day the light changes, at dawn and at sunset, and the rāgas of those twilights (sandhi prakāsh) have a character of their own.</p>
+      <p>The needle shows the time where you are now. Select any prahar to see its mood, its well-known rāgas and how their notes fit the hour.</p>
+    </div>`;
+}
+function select(id){
+  const w = wedges[id];
+  if (!w) return;
+  selected = id;
+  const p = w.p;
+  selOutline.setAttribute("d", wedgePath(p.start, p.end, R, r));
+  svg.appendChild(selOutline);
+  svg.appendChild(needle);
+  const first = p.example.raga;
+  panel.innerHTML = `
+    <div class="panel-anim">
+      <h2>${p.name}</h2>
+      <p class="hindi" lang="hi">${p.hindi}</p>
+      <span class="when" style="background:${p.fill};color:${p.text}">${p.time}</span>
+      <p>${p.short}</p>
+      ${p.body.map(t => `<p>${t}</p>`).join("")}
+      <h3>Well-known rāgas</h3>
+      <p class="hint">Select a rāga to see its notes.</p>
+      <ul class="ragas">${p.ragas.map(n => `<li><button type="button" data-raga="${n}" aria-pressed="${n === first}">${n}</button></li>`).join("")}</ul>
+      <h3>In notes</h3>
+      <div id="swaraBox" aria-live="polite">${swaraHTML(first)}</div>
+      <div class="legend">Lower case means komal (flat), M′ is tivra (sharp) Ma, and a dot below or above means the lower or upper octave.</div>
+      <button class="back" type="button" id="backBtn">Back to the overview</button>
+    </div>`;
+  panel.querySelectorAll(".ragas button").forEach(b => b.addEventListener("click", () => {
+    panel.querySelectorAll(".ragas button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    document.getElementById("swaraBox").innerHTML = swaraHTML(b.dataset.raga);
+  }));
+  document.getElementById("backBtn").addEventListener("click", () => {
+    selected = null;
+    selOutline.setAttribute("d", "");
+    intro();
+    w.path.focus();
+  });
+  if (window.innerWidth <= 860) panel.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+}
+
+svg.appendChild(needle);
+const start = (location.hash || "").slice(1);
+if (wedges[start]) select(start); else intro();
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (wedges[h]) select(h);
+});
+</script>
+</body>
+</html>
