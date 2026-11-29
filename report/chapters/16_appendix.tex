@@ -1,0 +1,261 @@
+\chapter{The Survey Questions}
+\label{app:forms}
+
+Both forms were generated with a Google Apps Script. This appendix lists every question, why we asked it and what we did with it.
+
+\section{Intake Form (filled once)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{rlLL}
+\toprule
+\# & Question & Why we ask it & What we did with it\\
+\midrule
+1 & Consent after the information sheet & Ethical requirement & Included only consenting people\\
+2 & Roll number & Links the two forms & Joined intake and session data; not shared\\
+3 to 5 & Age, gender, year of study & Describe the sample & Table~\ref{tab:sample}\\
+6 & Years of Hindustani training & Training is a known confound & Described; too few trained listeners to analyse separately\\
+7 & Other music training & May change responses & Described\\
+8 & How often they listen to Indian classical music (1 to 5) & Familiarity with the genre & Described; compared across listener types\\
+9 & Enjoyment of instrumental music (1 to 7) & General liking can raise all ratings & Compared across listener types\\
+10 & Morning or night person (1 to 5) & Chronotype & Covariate; body clock analysis\\
+11, 12 & Usual weekday bedtime and wake up time & Sleep timing & Sleep midpoint and body clock model\\
+13 & Hearing difficulty & Could affect listening & Described (3 mild)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Session Form (filled in every session)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{rlLL}
+\toprule
+\# & Question & Why we ask it & What we did with it\\
+\midrule
+1 & Roll number & Links to the intake data & Joined the two sheets\\
+2 & Track and time slot & Identifies the condition & Aligned or mismatched label\\
+3 & Starting time & Confirms the slot & Checked with the form timestamp\\
+4 & Pleasantness, SAM valence (1 to 9) & Mood baseline & Described\\
+5 & Calm to excited, SAM arousal (1 to 9) & Arousal baseline & Change in arousal\\
+6 & Sleepiness, Karolinska scale (1 to 9) & Night sleepiness could look like a rāga effect & Covariate\\
+7 & Stress (1 to 7) & Stressed people may change more & Described\\
+8 & Hours slept & Tiredness affects mood & Described\\
+9 & Caffeine, meal or exercise in the last 2 hours & Change alertness & Described\\
+10 & Calm to excited again & Main arousal outcome & Change in arousal\\
+11 & How natural or jarring did this music feel right now? (1 to 10) & Main measure of fit & Mixed model\\
+12 & How much did you like the track? (1 to 7) & Separates liking from fit & Mixed model\\
+13 & Relaxed compared with before (1 to 7) & Simple calm measure & Mixed model\\
+14 & Seven emotions (0 to 3) & Fuller emotion profile & Chapter~\ref{ch:emotions}\\
+15 & Time guess (8 options) & Main measure for time intuition & Chapter~\ref{ch:h2}\\
+16 & Confidence in the guess (1 to 5) & Separates intuition from guessing & Compared for hits and misses\\
+17 & Why that time? & Musical cues people use & Coded into themes\\
+18 & What did you feel or imagine? & Describes the experience & Coded; quotes\\
+19 & Would you listen to this at this time? (1 to 5) & Practical preference & Mixed model\\
+20 & Heard this track before? & Familiarity & Quality check\\
+21 & Listened fully with eyes closed? & Quality check & Robustness analysis\\
+22 & Anything else? & Notes on noise or disturbance & Read for context\\
+23 & Is this your fourth session? & Opens the final page & Not analysed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Final reflection page (fourth session only)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{rlLL}
+\toprule
+\# & Question & Why we ask it & What we did with it\\
+\midrule
+24 & Match Track A and Track B to afternoon or night & Second test of intuition & Binomial tests\\
+25 & Favourite track & Overall preference & Described\\
+26 & What do you think the study was testing? & Checks blinding & 26 of 27 guessed music and time\\
+27, 28 & Knew about time theory before? Name a rāga and its time & Prior knowledge & Split of the matching results\\
+29 & Did the two times of day feel different? & Participants' own view & Read for context\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Codebook for the Open Answers}
+\label{app:codebook}
+
+Each theme is matched when an answer contains any of the listed words or word stems (an asterisk stands for any ending). Matching ignores case.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+Theme & Words and stems\\
+\midrule
+Slow, calm or peaceful sound & calm*, slow*, peace*, sooth*, relax*, soft*, gentle, quiet, silent, serene, unwind, composed, tranquil, pleasant*\\
+Named an instrument & flute, tanpura, tambura, bansuri, tabla, instrument*, drone, string(s)\\
+Devotional, temple or prayer & devot*, temple*, god*, pray*, aarti, arti, pooja, puja, spiritual, krishna*, bhajan*, divine, worship, statue, chavithi, meditat*\\
+Energy, freshness or a start & energ*, fresh*, start of the day, wak*, begin*, active, alert, uplift*, motivat*\\
+Sleep, rest or end of day & sleep*, rest, tired, bed, lullaby, drows*, end of the day, after a long / after work / after the day, done with, exhaust*, wind down\\
+Sun, sky or nature imagery & sun*, dusk, dawn, bird*, sky, light, tree*, cow(s), nature, river, breeze, rain\\
+Sadness or longing & sad*, melanchol*, longing, plead*, lonel*, emotional, cry*, pain*, grief, nostalg*\\
+Habit or memory & usually, used to, heard, remind*, memor*, childhood, typically, I listen, we listen, generally, associate*\\
+No clear reason & guess*, not sure, don't know, no idea, random*, no reason\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The script also writes a coding sheet (\texttt{results/coding\_sheet.csv}) with the codebook tags as coder 1 and empty columns for a second coder. When a second coder fills in 0 or 1 for each theme and saves the sheet as \texttt{results/coding\_sheet\_coder2.csv}, rerunning the script reports Cohen's kappa for each theme.
+
+\chapter{Additional Results}
+\label{app:extra}
+
+\begin{table}[H]
+\centering
+\small
+\caption[Alignment effects, relaxed window]{Aligned minus mismatched with the relaxed window (night sessions up to 3 AM; 124 sessions from 39 listeners).}
+\label{tab:h1relaxed}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{Paired means} & & & & & \multicolumn{2}{c}{BF$_{01}$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){8-9}
+Outcome & Aligned & Mism. & Effect & 95\% interval & $p$ & Holm $p$ & JZS & BIC\\
+\midrule
+Natural fit & 7.29 & 6.83 & 0.51 & $-0.19$ to 1.21 & 0.15 & 0.46 & 3.0 & 4.0\\
+Liking & 5.05 & 4.83 & 0.22 & $-0.20$ to 0.64 & 0.31 & 0.62 & 4.2 & 6.7\\
+Relaxed & 5.13 & 4.94 & 0.33 & $-0.07$ to 0.72 & 0.11 & 0.43 & 4.2 & 3.1\\
+Would listen & 3.15 & 2.88 & 0.39 & 0.01 to 0.77 & 0.045 & 0.23 & 2.5 & 1.6\\
+Arousal change & $-0.69$ & $-0.77$ & 0.08 & $-0.79$ to 0.95 & 0.87 & 0.87 & 5.8 & 11.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption[Alignment effects, careful sessions only]{Aligned minus mismatched using only sessions with full, uninterrupted listening to an unfamiliar track (67 sessions).}
+\label{tab:h1quality}
+\begin{tabular}{lccccc}
+\toprule
+Outcome & Effect & 95\% interval & $p$ & BF$_{01}$ (JZS)\\
+\midrule
+Natural fit & 0.36 & $-0.47$ to 1.18 & 0.40 & 3.8\\
+Liking & 0.29 & $-0.43$ to 1.00 & 0.43 & 1.8\\
+Relaxed & 0.25 & $-0.41$ to 0.91 & 0.46 & 4.4\\
+Would listen & 0.14 & $-0.46$ to 0.74 & 0.64 & 3.3\\
+Arousal change & 0.15 & $-1.17$ to 1.47 & 0.83 & 3.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Main effects of rāga and time slot from the mixed models (planned windows).}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Outcome & Bihag minus Multani & $p$ & Night minus afternoon & $p$\\
+\midrule
+Natural fit & 0.30 & 0.42 & $-0.53$ & 0.19\\
+Liking & 0.01 & 0.97 & $-0.47$ & 0.066\\
+Relaxed & 0.30 & 0.15 & $-0.50$ & 0.035\\
+Would listen & 0.08 & 0.68 & $-0.20$ & 0.35\\
+Arousal change & $-0.60$ & 0.19 & 0.35 & 0.48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Blind time guesses by track and slot (counts, planned windows).}
+\label{tab:guesscounts}
+\begin{tabular}{lcccccccc}
+\toprule
+& 6 to 9 & 9 AM to & 12 to 3 & 3 to 6 & 6 to 9 & 9 PM to & 12 to 3 & 3 to 6\\
+& AM & 12 PM & PM & PM & PM & 12 AM & AM & AM\\
+\midrule
+Multani (57) & 16 & 0 & 7 & \textbf{8} & 19 & 4 & 1 & 2\\
+Bihag (55) & 18 & 3 & 2 & 1 & 12 & \textbf{8} & 6 & 5\\
+\midrule
+In the afternoon (75) & 26 & 1 & 6 & 4 & 23 & 6 & 5 & 4\\
+At night (37) & 8 & 2 & 3 & 5 & 8 & 6 & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Circular statistics for each track within each slot.}
+\label{tab:circslot}
+\begin{tabular}{lcccc}
+\toprule
+& Multani, afternoon & Multani, night & Bihag, afternoon & Bihag, night\\
+\midrule
+Guesses & 39 & 18 & 36 & 19\\
+Exact hits & 3 & 5 & 4 & 4\\
+Mean direction & 5:37 PM & 4:25 PM & 4:25 AM & 1:15 AM\\
+V test $p$ & 0.066 & 0.029 & 0.48 & 0.13\\
+Mean error (prahars) & 1.74 & 1.39 & 1.94 & 1.68\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Reproducing This Report}
+\label{app:repro}
+
+All data, code and figures are in one folder. The raw Intake and Session responses are included with roll numbers replaced by anonymous codes, so that anyone can rerun the analysis without seeing who took part.
+
+\begin{verbatim}
+chronoraga/
+  data/raw/            intake_responses.xlsx, session_responses.xlsx
+  data/clean/          written by step 1
+  audio/               TrackA.mp3, TrackB.mp3 (not shared publicly)
+  code/01_clean.py     cleaning and merging
+  code/02_analysis.py  mixed models, Bayes factors, circular statistics,
+                       body clock model, clustering
+  code/03_themes.py    codebook coding of the open answers, Cohen's kappa
+  code/04_audio.py     pitch tracking, swara profiles, templates, percussion
+  code/05_figures.py   every figure in this report
+  results/             results.json and supporting tables
+  figures/             PDF figures
+  report/              LaTeX source of this report
+\end{verbatim}
+
+To reproduce everything, install Python 3 with the packages listed in \texttt{requirements.txt}, then run from the project folder:
+
+\begin{verbatim}
+python code/01_clean.py
+python code/02_analysis.py
+python code/03_themes.py
+python code/04_audio.py
+python code/05_figures.py
+\end{verbatim}
+
+Random seeds are fixed, so permutation tests and clustering give the same numbers on every run. The two recordings are commercial and are not shared publicly; the audio step needs them to be placed in the \texttt{audio} folder.
+
+\chapter{A Listening Guide Based on Our Results}
+\label{app:guide}
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\vspace{6pt}
+\begin{center}\large\textbf{Using rāgas to unwind: what our study suggests}\end{center}
+\vspace{4pt}
+\small
+\begin{enumerate}
+\item \textbf{Pick slow, calm music on a drone.} Five minutes of slow bansuri with a tanpura lowered arousal and left three quarters of our listeners more relaxed, at any time of day.
+\item \textbf{Prefer the opening ālāp.} Sections without tabla were calmer. Bihag's slow, sparse opening gave the most peace and sleepiness.
+\item \textbf{Do not worry about the chart time.} Playing a rāga at its traditional hour did not make it more relaxing for untrained listeners.
+\item \textbf{Go by your own clock.} If you sleep at 2 AM, 10 PM is your evening. Listen when you want to wind down, not when a chart says.
+\item \textbf{Notice how it makes you feel.} Most people found these rāgas peaceful, but a few found them sad or disturbing. If a piece does not calm you, try another.
+\item \textbf{Close your eyes and breathe slowly.} Listen without your phone, as our participants did, and let your breathing follow the music.
+\end{enumerate}
+\vspace{2pt}
+\footnotesize Based on Chrono Rāga, a class study with 40 IIIT Hyderabad students. This is general advice, not medical treatment. Try the personal prahar tool at \url{https://chronoraga.vercel.app}.
+\vspace{4pt}
+\end{minipage}}
+\end{center}

@@ -1,0 +1,55 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Why we chose this question}
+
+In one of the first classes of this course we were asked to think about how music affects health, and to find a question that we could actually test with real people in one semester. Our first list of ideas (Chapter~\ref{ch:evolution}) ranged from building a heart rate sensor to playing music to plants. Most of these were either too technical or too slow for a semester. The idea that survived was the simplest one on the list, and also the most Indian: the old rule that a rāga belongs to a particular time of day.
+
+Anyone who has learnt a little Hindustani music has heard this rule. Bhairav is a dawn rāga. Yaman is sung after sunset. Malkauns belongs to the middle of the night. The system that organises these timings is called \emph{Samay Chakra}, the cycle of time, and it divides the day and night into eight \emph{prahars} of about three hours each. Musicians are taught that a rāga sounds best, and moves the listener most, at its proper prahar. Some still refuse to sing a rāga outside its time.
+
+What made the question interesting to us is that nobody seems to have checked it from the listener's side in a careful way. Studies of recorded performances show that musicians do follow the time chart \citep{agrawal2023}. Surveys show that people, when asked in the abstract, often prefer rāgas at other times \citep{biswajit2025}. But almost no one has played a rāga to listeners at its traditional hour and at the wrong hour, without telling them anything, and simply asked how they feel. That is what Chrono Rāga does.
+
+\section{Why it matters for health}
+
+Rāga based music therapy, sometimes called \emph{rāga chikitsa}, is used in India for anxiety, sleep and stress. A single twenty minute rāga session has been reported to lower anxiety scores and blood pressure in prediabetic patients \citep{deshkar2022}, and a randomised trial with young adults found that ten minutes of rāga listening reduced anxiety, with the size of the effect depending on the rāga \citep{kunikullaya2022}. These studies almost never control for the time of day.
+
+This gap has a practical side. If timing matters, then hospitals, hostels and counselling centres could get more benefit from the same music at no extra cost, just by scheduling it well. If timing does not matter, that is useful too, because it tells practitioners to spend their effort on choosing the right rāga and not on watching the clock. Either answer helps.
+
+There is a second, more personal side. A student who sleeps at 2 AM does not live on the same clock as a musician in the early twentieth century who woke at dawn. If the effect of a rāga depends on the body's own rhythm and not on the wall clock, then a fixed chart would mislead modern listeners. This became one of our central questions after the mid project review.
+
+\section{Research questions}
+
+We started with three hypotheses in the proposal and finished with two, after dropping heart rate (the reasons are in Chapter~\ref{ch:evolution}). The final questions were:
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+\item[RQ1 (Mood and fit)] Does hearing a rāga at its traditional time make it feel more natural, more liked and more relaxing, and change mood more positively, than hearing it at the wrong time?
+\item[RQ2 (Intuition)] Can listeners who do not know the theory sense the traditional time of a rāga, when asked blindly what time of day the music feels like?
+\end{description}
+
+\noindent During the project we added three further questions, each answering a specific gap that appeared along the way:
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+\item[RQ3 (Body clock)] If we replace the wall clock with each listener's own body time, estimated from their sleep timing, does an alignment effect appear?
+\item[RQ4 (The recordings)] What is actually in the two recordings that listeners heard? Which notes do they use, and do they carry the features that, according to Bhatkhande, mark a rāga's time?
+\item[RQ5 (Listeners)] Do listeners fall into different types in how they respond emotionally to these rāgas?
+\end{description}
+
+\section{What we did, in brief}
+
+We chose two rāgas from opposite parts of the day: Multani, which belongs to the fourth prahar of the day (3 to 6 PM), and Bihag, which belongs to the second prahar of the night (9 PM to 12 AM). Both recordings were by the same artist on the same instrument, Pt. Hariprasad Chaurasia on the bansuri, and we used the first five minutes of each. Participants saw them only as Track A and Track B. Each person was asked to do four sessions: both tracks in an afternoon slot and both in a night slot. In the afternoon, Multani is aligned and Bihag is mismatched; at night the roles reverse. This makes every listener their own control.
+
+Data came from two Google Forms, an Intake Form filled once and a Session Form filled after every track. We analysed the results with mixed effects models and Bayes factors for RQ1, circular statistics for RQ2, a body clock model for RQ3, signal processing of the audio for RQ4 and clustering for RQ5. Alongside the analysis we built and later extended a public website that explains Samay Chakra and lets visitors find their own personal prahar (Chapter~\ref{ch:website}).
+
+\section{What we found, in brief}
+
+\begin{itemize}
+\item Hearing a rāga at its traditional time did not make it feel more natural, more liked or more relaxing. For most measures the data favoured no effect, by a factor of about 3 to 6.
+\item Blind guesses of the exact prahar were at chance. However, guesses were far from random: more than half of them fell at the two twilights, dawn or dusk. Multani's guesses also leaned towards its correct late afternoon and sunset hours.
+\item Listening at night did not shift the guesses, and personalising the clock to each listener's body time did not reveal any hidden effect.
+\item Both tracks lowered arousal. Bihag felt more peaceful, happier and sleepier; Multani felt more devotional and a little sadder.
+\item The recordings explain much of this. Bihag's opening five minutes stay mostly on Sa, lower Ni and Ga and almost never touch Ma, the note Bhatkhande ties to the change from day to night. Multani's tivra Ma is clearly present. Tabla enters Multani after two minutes.
+\end{itemize}
+
+\section{How this report is organised}
+
+Chapter~\ref{ch:background} explains the music theory and body clock ideas needed to follow the rest of the report. Chapter~\ref{ch:literature} reviews earlier studies. Chapter~\ref{ch:evolution} tells the story of how the project changed from the first sprint to the end, and why. Chapter~\ref{ch:methods} describes the final design, the measures and every analysis method. Chapters~\ref{ch:participants} to~\ref{ch:audio} present the results. Chapter~\ref{ch:website} describes the website. Chapter~\ref{ch:discussion} brings the results together and connects them to what we learnt in class, and Chapter~\ref{ch:conclusion} gives our closing statement, the limits of the study and what we would do next. The appendices list every survey question, the coding scheme for open answers, extra tables and instructions for reproducing every number in this report.

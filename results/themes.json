@@ -1,0 +1,159 @@
+{
+ "n_answers": 112,
+ "labels": {
+  "calm_slow": "Slow, calm or peaceful sound",
+  "instrument": "Named an instrument",
+  "devotional": "Devotional, temple or prayer",
+  "energy_fresh": "Energy, freshness or a start",
+  "sleep_rest": "Sleep, rest or end of day",
+  "nature_sun": "Sun, sky or nature imagery",
+  "sad_longing": "Sadness or longing",
+  "habit_memory": "Habit or memory",
+  "no_reason": "No clear reason"
+ },
+ "why": {
+  "calm_slow": {
+   "all": 48,
+   "Multani": 22,
+   "Bihag": 26,
+   "morning": 21,
+   "day": 7,
+   "evening_night": 20
+  },
+  "instrument": {
+   "all": 17,
+   "Multani": 8,
+   "Bihag": 9,
+   "morning": 5,
+   "day": 2,
+   "evening_night": 10
+  },
+  "devotional": {
+   "all": 19,
+   "Multani": 12,
+   "Bihag": 7,
+   "morning": 11,
+   "day": 1,
+   "evening_night": 7
+  },
+  "energy_fresh": {
+   "all": 21,
+   "Multani": 13,
+   "Bihag": 8,
+   "morning": 12,
+   "day": 4,
+   "evening_night": 5
+  },
+  "sleep_rest": {
+   "all": 20,
+   "Multani": 7,
+   "Bihag": 13,
+   "morning": 3,
+   "day": 4,
+   "evening_night": 13
+  },
+  "nature_sun": {
+   "all": 12,
+   "Multani": 10,
+   "Bihag": 2,
+   "morning": 2,
+   "day": 3,
+   "evening_night": 7
+  },
+  "sad_longing": {
+   "all": 10,
+   "Multani": 7,
+   "Bihag": 3,
+   "morning": 0,
+   "day": 2,
+   "evening_night": 8
+  },
+  "habit_memory": {
+   "all": 17,
+   "Multani": 11,
+   "Bihag": 6,
+   "morning": 5,
+   "day": 5,
+   "evening_night": 7
+  },
+  "no_reason": {
+   "all": 9,
+   "Multani": 3,
+   "Bihag": 6,
+   "morning": 2,
+   "day": 3,
+   "evening_night": 4
+  }
+ },
+ "imagine": {
+  "calm_slow": {
+   "all": 52,
+   "Multani": 22,
+   "Bihag": 30
+  },
+  "instrument": {
+   "all": 21,
+   "Multani": 12,
+   "Bihag": 9
+  },
+  "devotional": {
+   "all": 19,
+   "Multani": 12,
+   "Bihag": 7
+  },
+  "energy_fresh": {
+   "all": 11,
+   "Multani": 3,
+   "Bihag": 8
+  },
+  "sleep_rest": {
+   "all": 12,
+   "Multani": 1,
+   "Bihag": 11
+  },
+  "nature_sun": {
+   "all": 18,
+   "Multani": 8,
+   "Bihag": 10
+  },
+  "sad_longing": {
+   "all": 11,
+   "Multani": 8,
+   "Bihag": 3
+  },
+  "habit_memory": {
+   "all": 2,
+   "Multani": 1,
+   "Bihag": 1
+  },
+  "no_reason": {
+   "all": 3,
+   "Multani": 2,
+   "Bihag": 1
+  }
+ },
+ "group_n": {
+  "evening_night": 50,
+  "morning": 41,
+  "day": 21
+ },
+ "any_theme_pct": 83.9,
+ "calm_morning_vs_evening": {
+  "morning_pct": 51.2,
+  "evening_night_pct": 40.0
+ },
+ "devotional_split": {
+  "morning_pct": 26.8,
+  "evening_night_pct": 14.0
+ },
+ "energy_split": {
+  "morning_pct": 29.3,
+  "evening_night_pct": 10.0
+ },
+ "sleep_split": {
+  "morning_pct": 7.3,
+  "evening_night_pct": 26.0
+ },
+ "energy_fisher_p": 0.0293,
+ "sleep_fisher_p": 0.0263
+}

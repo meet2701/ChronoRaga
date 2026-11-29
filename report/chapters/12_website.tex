@@ -1,0 +1,36 @@
+\chapter{The Samay Chakra Website}
+\label{ch:website}
+
+Early in the course, Prof. Saroja suggested that a project could also take the form of a tool or a website that explains music and health ideas. In Sprint 4 Meet built a public website, \emph{Samay Chakra: the time cycle of rāgas}, as a free guide for readers with no music background. For this report we extended it so that it also presents our findings and puts the body clock idea into the hands of anyone who visits.
+
+\begin{center}
+\url{https://chronoraga.vercel.app}\\[2pt]
+Source code: \url{https://github.com/meet2701/ChronoRaga}
+\end{center}
+
+\section{The original guide}
+
+The first version, described in our Sprint 4 report, has four parts:
+
+\begin{itemize}
+\item an interactive wheel of the eight prahars, coloured like the sky at each time of day, with the day in the top half and the night in the bottom half;
+\item a short card for each prahar, with its time, mood and well known rāgas, and a full page of details on click;
+\item the āroh and avroh of each of 28 rāgas, in the same notation we learnt from the Malika;
+\item a live needle showing which prahar the visitor is in right now, and a short glossary of terms such as rāga, prahar, komal, tivra and sandhi prakāsh.
+\end{itemize}
+
+The site notes that timing charts differ between sources and cites Bhatkhande, Clarke and Shyam and Pandit.
+
+\section{What we added for the final report}
+
+\paragraph{Your personal prahar.} Visitors enter their usual bedtime and wake up time. The site computes their sleep midpoint, shifts the clock by the same amount as in our body clock model (Section~\ref{sec:bodymodel}), and shows two needles on the wheel: the prahar they are in by the clock and the prahar they are in by their own body. A short note explains, in plain language, that for most students the clock's late night is the body's evening, and what our study found about it.
+
+\paragraph{Hear the rāgas.} Each rāga's card can now play its āroh and avroh over a tanpura drone. The sound is synthesised in the browser from the notes on the page, a soft flute like tone over a Sa and Pa drone, so it uses no copyrighted recording and works offline. It lets a visitor hear, for example, how Multani's komal notes and tivra Ma differ from Bihag's shuddha notes, the same comparison our listeners made.
+
+\paragraph{Guess the hour.} A small blind game plays a rāga's āroh and avroh without naming it and asks the visitor which prahar it belongs to, then reveals the traditional answer. After a few rounds it shows how the visitor's guesses compare with chance and with our participants, who placed our two tracks at dawn or dusk more than half the time.
+
+\paragraph{What we found.} A short page summarises the study for the public: what we tested, what we found, the twilight pattern in the guesses, the body clock result and the practical message for listening.
+
+\section{Why the website matters for the project}
+
+The website is not just an extra. Building it forced us to check the swaras of every rāga on it against our reading, which was useful practice in itself. It gives the people who took part a way to see what their sessions were for. And it turns our most practical finding, that a fixed clock is a poor guide for a modern listener, into something a reader can try on their own sleep schedule in a few seconds. It can also be opened on any phone during our final presentation.

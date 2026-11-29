@@ -1,0 +1,70 @@
+\chapter{A Personal Samay Chakra: Re-testing with Body Time}
+\label{ch:bodyclock}
+
+At the mid project review we were told that every person has their own body clock and that it differs from a few years ago. Chapter~\ref{ch:participants} showed how true this is for our sample: the average sleep midpoint was 4:38 AM, more than two and a half hours later than the day the prahar scheme assumes. This chapter asks RQ3. If we judge alignment by each listener's own body time instead of the wall clock, does an effect appear that the clock based analysis missed?
+
+\section{What a personal Samay Chakra looks like}
+
+The idea is simple. If a person's whole day is shifted later, their prahars should be shifted too. Figure~\ref{fig:personal} shows the eight prahars for three sleep midpoints. For someone with a 2 AM midpoint, a 10:30 PM session falls in the second prahar of the night, Bihag's prahar. For our average listener, with a midpoint of about 4:30 AM, the same session falls in the first prahar of the night, the sunset to evening prahar. For someone with a 6 AM midpoint, who sleeps from 2 to 10 AM, it corresponds to 6:30 PM on their own clock, the very start of the evening, close to the boundary with the late afternoon prahar.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_personal_wheels}
+\caption[Personal prahar wheels]{The eight prahars shifted to three different sleep midpoints. The arrow marks a session at 10:30 PM by the clock. For a late sleeper, the same clock time falls in a much earlier prahar of their own day.}
+\label{fig:personal}
+\end{figure}
+
+\section{How much the labels change}
+
+Using the model in Section~\ref{sec:bodymodel}, every listener's clock was shifted by between 0.5 and 4 hours, with an average of 2.6 hours. We applied this to all 134 sessions with a known listening time and a matched intake form, from 40 listeners, regardless of the planned windows. Figure~\ref{fig:body} (left) plots each session's clock time against its body time.
+
+The effect on the alignment labels is large. By the wall clock, 61 sessions fell within the traditional prahar of their rāga (within 1.5 hours of its centre). By body time, only 20 did, and only 14 sessions were aligned on both clocks. In other words, most sessions that look aligned by the clock are not aligned by the listener's own body, and the night sessions in particular were, for most of our listeners, really evening sessions.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_body}
+\caption[Clock time and body time]{Left: clock time against body time for every session; the shaded bands are the traditional prahars of Multani (3 to 6 PM) and Bihag (9 PM to 12 AM) on the body clock. Right: change in each rating for every hour a session is away from its rāga's traditional time, measured by clock time and by body time, with 95\% intervals.}
+\label{fig:body}
+\end{figure}
+
+\section{Does body time predict the ratings better?}
+
+If the time link of rāgas works through the body clock, ratings should fall as body distance from the traditional time grows, and body distance should predict ratings better than clock distance. Table~\ref{tab:body} gives the slopes from the models in Section~\ref{sec:bodymodel}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Ratings against distance from the traditional time]{Change in each rating per hour of distance from the rāga's traditional time (134 sessions, 40 listeners; models include the rāga and a random effect per listener).}
+\label{tab:body}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Clock time} & \multicolumn{3}{c}{Body time}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Outcome & Slope & $p$ & BF$_{01}$ & Slope & $p$ & BF$_{01}$\\
+\midrule
+Natural fit & $-0.10$ & 0.081 & 2.6 & $-0.07$ & 0.30 & 6.8\\
+Liking & $-0.04$ & 0.24 & 5.9 & $+0.02$ & 0.58 & 10.0\\
+Relaxed & $-0.07$ & 0.037 & 1.4 & $-0.03$ & 0.46 & 8.8\\
+Would listen & $-0.06$ & 0.048 & 1.7 & $-0.06$ & 0.086 & 2.7\\
+Arousal change & $-0.02$ & 0.76 & 11.0 & $-0.05$ & 0.51 & 9.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The answer is no. Body time did not predict the ratings better than clock time. If anything it predicted them worse. With body time, every slope was small and non significant, and the Bayes factors favoured no effect for four of the five ratings, three of them by a factor close to 10. With clock time, relaxation and willingness to listen fell slightly as the session moved away from the rāga's traditional hour ($p = 0.037$ and $0.048$), although these are uncorrected and the Bayes factors (1.4 and 1.7) are weak either way. Comparing body aligned sessions directly with all others also showed no difference on any rating (all $p \ge 0.37$).
+
+\section{Sensitivity to the reference day}
+
+The choice of a 2 AM reference midpoint is ours. Repeating the analysis for natural fit with other reference midpoints gave slopes of $-0.03$ ($p = 0.63$) for 1 AM, $-0.07$ ($p = 0.30$) for 2 AM, $-0.09$ ($p = 0.14$) for 3 AM and $-0.11$ ($p = 0.073$) for 4 AM. The slope grows as the reference moves later, which is expected, because a 4 AM reference is close to our sample's real average midpoint, so the ``body'' distance becomes almost the same as the clock distance. In no case did body time reveal an effect that the clock did not.
+
+\section{Do guesses follow the clock or the body?}
+
+Finally, we asked whether a listener's time guess was related to when they were listening, either by the clock or by their body. The circular correlation between guesses and the clock time of listening was $r_c = -0.03$ ($p = 0.77$), and between guesses and body time $r_c = -0.09$ ($p = 0.32$). Neither the clock nor the body pulled the guesses. People's sense of what time the music belongs to came from the music and their associations, not from the hour at which they heard it.
+
+\section{Chronotype and sleepiness}
+
+As a last check, sleepiness before listening did not differ by chronotype in the afternoon (morning types 4.9, neutral 5.4, night types 4.6 on the Karolinska scale; Kruskal Wallis $p = 0.56$) or at night (4.3, 5.1 and 4.9), and at night it was unrelated to the sleep midpoint ($\rho = 0.01$, $p = 0.97$). Our night sessions, at around 10:40 PM, were simply not late enough to make late sleepers sleepy.
+
+\section{What this means}
+
+We expected the body clock analysis either to rescue the theory (an effect hidden by the wall clock) or to sharpen its failure. It did the second. Personalising the clock changed which sessions count as aligned in most cases, yet the ratings did not follow either clock. This strengthens the conclusion of Chapter~\ref{ch:h1}: for these listeners, the effect of a rāga did not depend on when it was heard, by any clock we could construct. Two caveats apply. Our sleep midpoint is estimated from one hour bands for weekdays only, which is a coarse measure, and Poojitha's Sprint 4 reading suggested adding weekend sleep times to measure social jetlag. And with only 20 body aligned sessions, a small effect could still be missed. But the direction of the evidence is clear.

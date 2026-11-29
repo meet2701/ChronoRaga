@@ -1,0 +1,13 @@
+Intake: 41 rows, 1 test row(s) removed, 40 kept
+Session: 138 raw rows
+  test rows removed: 1
+  repeat attempts removed (first kept): 3
+  outside time window removed: 22
+     afternoon: 4 outside (14:10, 14:26, 23:07, 23:14)
+     night: 18 outside (18:23, 01:25, 01:37, 15:59, 16:04, 19:20, 07:37, 07:46, 01:55, 00:02, 00:12, 01:03, 01:07, 00:30, 01:03, 01:07, 01:08, 01:12)
+Analysed sessions: 112 from 39 listeners
+  by condition: raga     slot     ; Bihag    afternoon    36;          night        19; Multani  afternoon    39;          night        18
+  listeners with all four conditions: 15
+  listeners with both afternoon tracks: 36
+  listeners with both night tracks: 17
+  session listeners missing from intake: []

@@ -1,0 +1,130 @@
+\chapter{Background}
+\label{ch:background}
+
+This chapter collects the ideas from music theory and from sleep science that the rest of the report depends on. Readers who know Hindustani music can skip Section~\ref{sec:ragabasics}, and readers who know circadian biology can skip Section~\ref{sec:bodyclock}.
+
+\section{Rāga basics}
+\label{sec:ragabasics}
+
+\subsection{Swaras and their forms}
+
+Indian music uses seven \emph{swaras}: Sa, Re, Ga, Ma, Pa, Dha and Ni. Sa is the tonic, the home note from which the other six take their meaning, and Pa is the fifth above it. Sa and Pa never change. The other five can each appear in more than one form. In Hindustani music Re, Ga, Dha and Ni can be \emph{shuddha} (natural) or \emph{komal} (flat), and Ma can be shuddha or \emph{tivra} (sharp). That gives twelve positions in the octave, the same twelve semitones a piano has, but heard relative to a movable Sa rather than to a fixed pitch.
+
+Throughout this report we use the notation from Bhatkhande's \emph{Kramik Pustak Malika} \citep{bhatkhande1}, written in the Latin alphabet as shown in Table~\ref{tab:notation}.
+
+\begin{table}[ht]
+\centering
+\caption{Notation used in this report.}
+\label{tab:notation}
+\begin{tabular}{lll}
+\toprule
+Written & Meaning & Semitones above Sa\\
+\midrule
+S & Sa, the tonic & 0\\
+r, R & komal Re, shuddha Re & 1, 2\\
+g, G & komal Ga, shuddha Ga & 3, 4\\
+M, \Mt & shuddha Ma, tivra Ma & 5, 6\\
+P & Pa & 7\\
+d, D & komal Dha, shuddha Dha & 8, 9\\
+n, N & komal Ni, shuddha Ni & 10, 11\\
+\Nl, \Sd & lower octave Ni, upper octave Sa & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In class we also met the Carnatic way of naming the same positions, with sixteen names for twelve pitches (for example R2 and G1 share a pitch), and the 72 melakarta parent scales built from them. We return to this in the discussion, because Carnatic music uses the same notes but has no comparable time chart, which is a useful clue about where the time rule comes from.
+
+\subsection{What makes a rāga more than a scale}
+
+A rāga is not just a set of notes. Bhatkhande groups rāgas by their parent scale, the \emph{thāt}, and he names ten thāts (Bilawal, Kalyan, Khamaj, Bhairav, Purvi, Marwa, Kafi, Asavari, Bhairavi and Todi). But two rāgas from the same thāt can sound completely different. What gives a rāga its identity is the way it moves:
+
+\begin{itemize}
+\item the \emph{āroh} and \emph{avroh}, the way it ascends and descends, which may skip notes or move in a zig zag (\emph{vakra}) way;
+\item the \emph{vādi} and \emph{samvādi}, the most important and second most important notes, on which the rāga dwells;
+\item the \emph{pakad}, a short phrase that identifies the rāga almost on its own;
+\item ornaments such as glides (\emph{mīnd}) and oscillations (\emph{gamak}), and the notes on which phrases come to rest.
+\end{itemize}
+
+In class this was put simply: a rāga is its phraseology. The same set of notes can belong to several rāgas, and the rules about which phrases are allowed are learnt by listening, not read from a rule book. One example from our own reading makes the point. Todi and Multani share exactly the same notes, yet Todi is a late morning rāga and Multani a late afternoon one, because Todi leans on komal Re and komal Dha while Multani stays on Sa, Pa and Ni and only touches Re and Dha lightly \citep{clarke2024}.
+
+\subsection{The ālāp}
+
+A Hindustani performance usually opens with an \emph{ālāp}: a slow, unmetred section without tabla in which the artist introduces the rāga one note at a time, starting around Sa. A drone, usually a tanpura sounding Sa and Pa, plays throughout. We chose the opening of each performance for this reason. It removes tempo and rhythm as reasons for people to feel different, so what is left is mostly the rāga itself (Section~\ref{sec:recordings}). As we will see in Chapter~\ref{ch:audio}, this reasoning held for one of our tracks but not fully for the other.
+
+\section{Samay Chakra: the time cycle of rāgas}
+\label{sec:samaychakra}
+
+\subsection{Prahars}
+
+Samay Chakra divides the day into eight prahars of about three hours each, four for the day and four for the night, counted from about 6 AM (Figure~\ref{fig:wheel}). Each rāga is assigned to one prahar. The scheme was systematised by V. N. Bhatkhande in the early twentieth century and is still the standard reference in most teaching \citep{bhatkhande1,clarke2024}. Different sources disagree about the exact time of some rāgas, which we kept in mind when choosing ours.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_wheel}
+\caption[The eight prahars of Samay Chakra]{The eight prahars of Samay Chakra, starting at 6 AM at the top and running clockwise. Our two rāgas sit in opposite halves of the cycle: Multani in the fourth prahar of the day and Bihag in the second prahar of the night.}
+\label{fig:wheel}
+\end{figure}
+
+\subsection{Bhatkhande's rules}
+
+Bhatkhande did not simply list times. He looked for patterns in the notes that seemed to explain them. Several of these rules matter for our results.
+
+\paragraph{Twilight rāgas.} The \emph{sandhi prakāsh} rāgas, sung at the meeting of night and day (dawn) and of day and night (dusk), use komal Re, often with komal Dha, together with shuddha Ga and Ni. Bhairav at dawn and Purvi and Marwa at dusk are examples.
+
+\paragraph{Ma marks the change between day and night.} Bhatkhande calls Madhyam the \emph{adhvadarshak swara}, the note that shows the way. Shuddha Ma is typical of the morning, and a prominent tivra Ma tends to appear as the day moves towards evening. He treats Multani as a \emph{paramel praveshak} rāga, one that leads from one group of scales into the next: its tivra Ma prepares the move from the afternoon rāgas to the sunset rāgas of Purvi thāt.
+
+\paragraph{The two halves of the octave.} Rāgas whose vādi lies in the lower half of the octave (the \emph{pūrvāṅg}: Sa, Re, Ga, Ma) belong to the period from noon to midnight, and rāgas whose vādi lies in the upper half (the \emph{uttarāṅg}: Pa, Dha, Ni, Sa) belong to the period from midnight to noon. Bihag, with its vādi on Ga, fits this rule as a night rāga.
+
+\paragraph{Scale and hour.} More broadly, rāgas with shuddha Re, Ga and Dha tend to come after the twilight hours, and rāgas with komal Ga and Ni tend to fall around noon and midnight.
+
+\subsection{Is the rule ancient or learned?}
+
+Two readings shaped how we interpreted our results. Mukund Lath \citep{lath} traces the history of the idea. The earliest treatises on rāga, by Bharata and Matanga, link no rāga to an hour. By the thirteenth century Sharngadeva writes an hour against each rāga, but some old rules were loose, such as one saying that after a certain point in the night any rāga may be sung. Lath notes that Carnatic music, which uses the same kinds of notes, has no comparable fixed time chart, and that outsiders do not hear the hour unless they are taught it. He calls the link culturally conditioned. He also observes that in modern life the rule has loosened: radio stations play morning and evening rāgas in one sitting and most concerts happen in the evening.
+
+N. A. Jairazbhoy \citep{jairazbhoy1971} goes further and shows that Bhatkhande's theory and his time chart sometimes shaped each other. In Tilak Kamod, for example, Ni is clearly the most striking note, but because it is a night rāga Bhatkhande gave the vādi as Re in the Malika and later as Sa. Jairazbhoy lists the range of views among musicians, from those who will never play a rāga out of its time to one writer, K. Banarji, who called the whole tradition imaginary. His own view is that the theory must match tradition at least partly, since it is so widely accepted.
+
+These two readings set up a clear contrast. If the time link is innate, untrained listeners should feel it without being told. If it is learned, they should not.
+
+\subsection{Our two rāgas}
+
+Table~\ref{tab:ragas} summarises the two rāgas we used, based on Bhatkhande as cited in Clarke \citep{clarke2024}. They differ clearly in their notes. Multani uses komal Re, Ga and Dha with tivra Ma, while Bihag uses mostly shuddha notes, with shuddha Ma as its main Ma and only a light touch of tivra Ma. In class we heard how Bhupali and Shivaranjani feel completely different just because one note (Ga) changes. Our pair works on the same idea at a larger scale.
+
+\begin{table}[ht]
+\centering
+\caption[The two rāgas used in the study]{The two rāgas used in the study (lower case = komal, \Mt\ = tivra Ma).}
+\label{tab:ragas}
+\begin{tabularx}{\textwidth}{lLL}
+\toprule
+& Multani (Track A) & Bihag (Track B)\\
+\midrule
+Thāt & Todi & Bilawal (in Bhatkhande's scheme)\\
+Āroh & \Nl\ S g \Mt\ P N \Sd & \Nl\ S G M P N \Sd\\
+Avroh & \Sd\ N d P \Mt\ g r S & \Sd\ N D P M G R S\\
+Pakad & \Nl\ S, \Mt\ g, P g, r S & \Nl\ S, G M P, G M G, R S\\
+Vādi / samvādi & Pa / Sa & Ga / Ni\\
+Traditional time & 4th prahar of the day (3 to 6 PM) & 2nd prahar of the night (9 PM to 12 AM)\\
+Notes skipped going up & Re and Dha & Re and Dha\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The body clock}
+\label{sec:bodyclock}
+
+\subsection{Circadian rhythm and chronotype}
+
+The human body runs on an internal clock of about 24 hours, kept in step with the outside world mainly by light. Body temperature, alertness, hormone release and sleepiness all rise and fall on this cycle. People differ in the timing of their clock. Some are early types who wake easily and fade in the evening, others are late types who come alive at night. This trait is called \emph{chronotype}.
+
+A simple and widely used marker of chronotype is the \emph{sleep midpoint}, the clock time halfway between falling asleep and waking up \citep{roenneberg2004}. A person who sleeps from 10 PM to 6 AM has a midpoint of 2 AM. A person who sleeps from 2 AM to 10 AM has a midpoint of 6 AM, which means their whole day is shifted four hours later.
+
+\subsection{Students are the latest of all}
+
+Roenneberg and colleagues collected sleep timing from about 25{,}000 people aged 8 to 90 and found that sleep gets later through the teenage years and reaches its latest point at about 19.5 years in women and 20.9 in men, after which it moves earlier again \citep{roenneberg2004}. Our listeners, aged 19 to 25 with a mean of 20.6, sit right at this peak.
+
+\subsection{Modern light pushes the clock later}
+
+Electric light and screens in the evening delay the body clock. When eight adults spent a week camping with only sunlight and campfires, their internal clocks moved about two hours earlier \citep{wright2013}. A comparison of two related communities in Argentina, one with electricity and one without, found that the community with electricity went to bed later and slept less \citep{delaiglesia2015}. Studies of societies without electricity add a caution: they do not sleep much longer than we do, but they sleep earlier \citep{yetish2015}. The gap between the body's own clock and the social timetable is called \emph{social jetlag} \citep{wittmann2006}, and it is common among Indian university students too \citep{mehta2023}.
+
+\subsection{Why this matters for Samay Chakra}
+
+The prahar system was built for a day that starts near sunrise. For a modern student who sleeps at 2 AM, 10 PM is not late night but early evening. This is the point raised at our mid project review, and it is why we test alignment in two ways in Chapter~\ref{ch:bodyclock}: once by the wall clock and once by each person's own body time. There is a precedent for the idea in psychology. People tend to perform better when a task falls at their own best time of day, a pattern called the synchrony effect \citep{mayhasher1998}, although it is strongest for clear morning or evening types and is not universal \citep{may2023}.

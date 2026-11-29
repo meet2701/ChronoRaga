@@ -1,0 +1,95 @@
+\chapter{Results II: Does the Right Hour Feel Better?}
+\label{ch:h1}
+
+This chapter answers RQ1: does hearing a rāga at its traditional time make it feel more natural, more liked and more relaxing than hearing it at the wrong time?
+
+\section{The four conditions}
+
+Table~\ref{tab:cellmeans} and Figure~\ref{fig:interaction} show the average ratings in the four conditions. Three things stand out. First, all the ratings are fairly high: a natural fit of around 7 out of 10, liking around 5 out of 7, and relaxation above the midpoint. People generally found both tracks pleasant and calming whenever they heard them. Second, Bihag's ratings hardly change between the afternoon and the night. Third, Multani at night is the lowest cell on every measure. Multani is the mismatched rāga at night, so this is the direction Samay Chakra predicts, but the dip is small and, as we show below, not reliable.
+
+\begin{table}[ht]
+\centering
+\caption{Mean ratings in each condition (planned windows, 112 sessions).}
+\label{tab:cellmeans}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Multani} & \multicolumn{2}{c}{Bihag}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Afternoon & Night & Afternoon & Night\\
+& (aligned) & (mismatched) & (mismatched) & (aligned)\\
+\midrule
+Sessions & 39 & 18 & 36 & 19\\
+Natural fit (1 to 10) & 7.31 & 6.44 & 7.42 & 7.21\\
+Liking (1 to 7) & 5.23 & 4.50 & 5.14 & 4.79\\
+Relaxed vs before (1 to 7) & 5.18 & 4.50 & 5.36 & 5.11\\
+Would listen now (1 to 5) & 3.15 & 2.72 & 3.08 & 3.11\\
+Change in arousal & $-0.44$ & $-0.11$ & $-1.06$ & $-0.68$\\
+\midrule
+Sleepiness before (1 to 9) & 5.08 & 4.61 & 4.67 & 4.84\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_interaction}
+\caption[Mean ratings by rāga and time slot]{Mean ratings by rāga and time slot, with 95\% confidence intervals. If alignment mattered, the two lines would cross: Multani would be higher in the afternoon and Bihag higher at night.}
+\label{fig:interaction}
+\end{figure}
+
+If alignment mattered strongly, the lines in Figure~\ref{fig:interaction} would cross, with Multani on top in the afternoon and Bihag on top at night. They do not cross clearly. Both tracks are rated about the same in the afternoon, and both drop a little at night, Multani more than Bihag.
+
+\section{The alignment effect}
+
+Table~\ref{tab:h1} gives the alignment effect from the mixed model (Equation~\ref{eq:mixed}), which is the average difference between aligned and mismatched sessions after allowing for the general effect of each rāga and each time slot. A positive value means aligned listening was rated higher.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Alignment effects, planned windows]{Aligned minus mismatched, planned windows (112 sessions from 39 listeners). The paired means use the 38 listeners with at least one aligned and one mismatched session.}
+\label{tab:h1}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{Paired means} & & & & & \multicolumn{2}{c}{BF$_{01}$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){8-9}
+Outcome & Aligned & Mism. & Effect & 95\% interval & $p$ & Holm $p$ & JZS & BIC\\
+\midrule
+Natural fit & 7.25 & 7.08 & 0.33 & $-0.43$ to 1.09 & 0.40 & 1.00 & 5.2 & 7.5\\
+Liking & 5.13 & 4.93 & 0.19 & $-0.28$ to 0.65 & 0.44 & 1.00 & 4.4 & 7.8\\
+Relaxed & 5.07 & 5.12 & 0.19 & $-0.24$ to 0.63 & 0.39 & 1.00 & 5.6 & 7.3\\
+Would listen & 3.16 & 2.96 & 0.23 & $-0.17$ to 0.63 & 0.26 & 1.00 & 3.3 & 5.6\\
+Arousal change & $-0.62$ & $-0.87$ & 0.02 & $-0.94$ to 0.99 & 0.96 & 1.00 & 5.2 & 10.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_forest}
+\caption[Alignment effects with 95\% intervals]{Alignment effects with 95\% intervals, for the planned windows and for the relaxed window that allows night sessions up to 3 AM. The numbers on the right are JZS Bayes factors in favour of no effect, for the planned windows.}
+\label{fig:forest}
+\end{figure}
+
+All five effects point in the predicted direction, but all are small, between 0.02 and 0.33 rating points, and every confidence interval includes zero comfortably (Figure~\ref{fig:forest}). None is significant even before correction. The paired comparison per person tells the same story: standardised effects ($d_z$) between $-0.03$ and 0.17, and Wilcoxon p values between 0.33 and 0.92.
+
+The Bayes factors are what turn this from ``we found nothing'' into a finding. For natural fit, liking and relaxation, the JZS Bayes factors of 4.4 to 5.6 mean that the data are four to six times more likely if alignment has no effect than if it has one. The BIC based Bayes factors, which rest on different assumptions, are even larger (5.6 to 10.6). By the usual convention this is moderate evidence for no effect. For ``would listen now'' the evidence is weaker (3.3).
+
+\section{Robustness checks}
+
+\paragraph{Relaxed window.} Allowing night sessions up to 3 AM adds twelve sessions (124 in total, 39 listeners). The effects become slightly larger (natural fit 0.51, liking 0.22, relaxation 0.33, would listen 0.39, arousal 0.08; Appendix Table~\ref{tab:h1relaxed}). One of the five, ``would listen now'', reaches $p = 0.045$ before correction, with an interval from 0.01 to 0.77. After the Holm correction for five outcomes it is $p = 0.23$, and its Bayes factors (2.5 and 1.6 in favour of no effect) are weak in both directions. We read this as a possible small effect on willingness to listen that this study cannot confirm. Note also that sessions between midnight and 3 AM fall in the third prahar of the night, outside Bihag's own prahar, so the relaxed window is a looser test of alignment, not a stricter one.
+
+\paragraph{Only careful sessions.} Keeping only the 67 sessions in which the listener heard all five minutes without interruption and had not heard the track before gives the same pattern: effects between 0.14 and 0.36, all $p \ge 0.39$, and Bayes factors between 1.8 and 4.4 in favour of no effect.
+
+\paragraph{Allowing for sleepiness and chronotype.} Adding pre listening sleepiness and chronotype to the model for natural fit leaves the alignment effect almost unchanged (0.27, $p = 0.48$). Sleepier listeners tended to rate the music as slightly more natural (0.17 points per step on the sleepiness scale, $p = 0.09$), which fits the general feeling that calm music suits a tired mind.
+
+\section{Effects of the rāga and of the time of day}
+
+The same models also estimate the general effect of each rāga and of the time slot. Neither rāga was preferred overall: in the planned windows the differences between Bihag and Multani were 0.30 for natural fit ($p = 0.42$), 0.01 for liking ($p = 0.97$) and 0.30 for relaxation ($p = 0.15$). The time slot mattered a little more. Night sessions were rated about half a point lower on relaxation ($-0.50$, $p = 0.035$) and liking ($-0.47$, $p = 0.066$) than afternoon sessions, for both rāgas. With the relaxed window, Bihag came out as more relaxing than Multani by 0.43 points ($p = 0.031$). These results suggest that whatever small differences we see come from the time of day in general (perhaps tiredness or setting at night) and from the rāga itself, not from the match between the two.
+
+\section{Both tracks calmed people}
+
+Across all sessions, arousal fell from an average of 4.60 before listening to 3.97 after (Wilcoxon $p = 0.029$). Arousal dropped in half of the sessions, and in 76\% of sessions listeners rated themselves at least somewhat more relaxed than before (5 or higher on the seven point scale). Bihag produced the larger drop in arousal in both slots ($-1.06$ in the afternoon and $-0.68$ at night, against $-0.44$ and $-0.11$ for Multani), although this rāga difference was not significant in the model ($p = 0.19$). Whatever the hour, five minutes of slow bansuri with a tanpura was a calming experience for most people.
+
+\section{Summary}
+
+Hearing a rāga at its traditional hour did not make it feel more natural, more liked or more relaxing for our listeners. The direction of every effect matched the theory, but the effects were small and unreliable, and the Bayes factors favour no effect by a factor of about four to six for the main measures. The main things that did change ratings were the time of day in general and the rāga itself.

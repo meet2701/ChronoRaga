@@ -1,0 +1,242 @@
+\chapter{Methods}
+\label{ch:methods}
+
+\section{Design}
+
+Chrono Rāga is a 2 by 2 within person design. The two factors are the \emph{track} (Track A, Rāga Multani; Track B, Rāga Bihag) and the \emph{time slot} (afternoon, 3 to 6 PM; night, 9 PM to 12 AM). Every participant was asked to complete all four combinations, one per session. A session is \emph{aligned} when the rāga is heard in its traditional prahar (Multani in the afternoon, Bihag at night) and \emph{mismatched} otherwise (Bihag in the afternoon, Multani at night). Alignment is therefore not a separate factor but the interaction of track and slot, and this is how we test it.
+
+\begin{table}[ht]
+\centering
+\caption{The four conditions. Each person was asked to complete all four.}
+\label{tab:design}
+\begin{tabular}{lcc}
+\toprule
+& Afternoon (3 to 6 PM) & Night (9 PM to 12 AM)\\
+\midrule
+Track A, Multani (3 to 6 PM rāga) & \textbf{Aligned} & Mismatched\\
+Track B, Bihag (9 PM to 12 AM rāga) & Mismatched & \textbf{Aligned}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Participants and recruitment}
+
+Participants were recruited through class and hostel WhatsApp groups at IIIT Hyderabad, and the study was also open to people outside the institute. The first afternoon sessions were run in class on 1 October 2026, and later sessions were completed by participants on their own within the time windows. Participation was voluntary and unpaid. Musical training was recorded but not used to exclude anyone. The sample is described in Chapter~\ref{ch:participants}.
+
+\section{Recordings}
+\label{sec:recordings}
+
+Both tracks are bansuri recordings by Pt. Hariprasad Chaurasia with tanpura. We used the first five minutes of each performance (298 and 300 seconds), the opening ālāp, for four reasons. The ālāp has no fixed beat in principle, which removes tempo and rhythm as an explanation for differences. The artist introduces the rāga step by step from Sa, so even five minutes should carry some of the rāga's character. The tanpura keeps Sa and Pa sounding throughout, giving listeners a steady base. And one artist on one instrument keeps the timbre the same, so the tracks should differ mainly in their notes. The files carried neutral names with no title or artist tags. In Chapter~\ref{ch:audio} we test how far these assumptions held.
+
+\section{Measures}
+
+\subsection{Intake Form}
+
+The Intake Form was filled once before the first session. After the information sheet and consent, it asked for the roll number (used only to link a person's responses), age, gender, year of study, years of formal Hindustani training, other music training, how often the person listens to Indian classical music (1 to 5), how much they enjoy instrumental music (1 to 7), chronotype (a five point scale from morning person to night person), usual weekday bedtime and wake up time in one hour bands, and any hearing difficulty. The full list with the reason for each question is in Appendix~\ref{app:forms}.
+
+\subsection{Session Form}
+
+The Session Form was filled in every session. Table~\ref{tab:measures} lists the measures we analysed.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Measures from the Session Form used in the analysis.}
+\label{tab:measures}
+\begin{tabularx}{\textwidth}{lLl}
+\toprule
+When & Measure & Scale\\
+\midrule
+Before & Pleasantness (Self Assessment Manikin valence) & 1 to 9\\
+Before & Calm to excited (Self Assessment Manikin arousal) & 1 to 9\\
+Before & Sleepiness (Karolinska Sleepiness Scale) & 1 to 9\\
+Before & Stress, hours slept, caffeine or meal or exercise in the last 2 hours & various\\
+After & Calm to excited (arousal again) & 1 to 9\\
+After & How natural or jarring did this music feel right now? (\emph{natural fit}) & 1 to 10\\
+After & How much did you like the track? & 1 to 7\\
+After & How relaxed do you feel compared with before? & 1 to 7\\
+After & Seven emotions: peaceful, happy, sad or longing, devotional, energetic, tense or restless, sleepy & 0 to 3\\
+After & What time of day does this music feel like? (eight prahars) & 1 of 8\\
+After & Confidence in that guess & 1 to 5\\
+After & Why that time? and What did you feel or imagine? & open text\\
+After & Would you choose to listen to this at this time of day? & 1 to 5\\
+After & Heard this exact track before? Listened fully with eyes closed? & checks\\
+Session 4 & Match Track A and Track B to afternoon or night; favourite track; what the study was testing; prior knowledge of time theory & various\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The mood scales follow the Self Assessment Manikin \citep{bradley1994}, and sleepiness follows the Karolinska scale \citep{akerstedt1990}. The time guess options were labelled only with clock times, never with prahar or rāga names, so the chance level is exactly one in eight.
+
+\section{Procedure}
+
+In each session the participant sat quietly for two minutes, filled in the before listening page, listened to the assigned track for five minutes with headphones and eyes closed, and then filled in the after listening page. After the fourth session they completed the final reflection page and read a short debrief. Participants were asked not to discuss the tracks with each other until the study ended.
+
+\section{Ethics and privacy}
+
+Participation was voluntary and anyone could withdraw. No names or emails were collected. Roll numbers were used only to join the two forms and stayed within the team, and all results are reported in aggregate. Listening to recorded music with eyes closed carries no meaningful risk. The forms never mentioned rāgas or time theory, and the question about prior knowledge of the theory came only at the very end.
+
+\section{Data cleaning}
+\label{sec:cleaning}
+
+Cleaning followed rules fixed before looking at the outcomes, the same rules used in Sprint 4, and all of them are in the script \texttt{01\_clean.py}. Table~\ref{tab:cleaning} shows how many rows each rule removed.
+
+\begin{table}[ht]
+\centering
+\caption{Data cleaning steps for the Session Form.}
+\label{tab:cleaning}
+\begin{tabularx}{\textwidth}{Lr}
+\toprule
+Step & Rows\\
+\midrule
+Raw session responses & 138\\
+Test row removed (participant ID ``P07'') & $-1$\\
+Repeat attempts of the same condition removed (first attempt kept) & $-3$\\
+Outside the planned window, judged from the form timestamp (afternoon 3 to 6 PM, night 9 PM to 12 AM) & $-22$\\
+\midrule
+Analysed sessions, from 39 listeners & 112\\
+\quad Multani in the afternoon / at night & 39 / 18\\
+\quad Bihag in the afternoon / at night & 36 / 19\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We took the listening time as five minutes before the form was submitted. Of the 22 sessions outside the window, four were labelled as afternoon sessions but were done before 3 PM or late at night, and eighteen were labelled as night sessions but were done after midnight (most between 12 and 1:15 AM), in the afternoon, or early in the morning. Because so many night sessions ran just past midnight, we repeated every main test with a relaxed window that allows night sessions up to 3 AM (124 sessions). The body clock analysis in Chapter~\ref{ch:bodyclock} uses the actual listening time of every session, so it does not depend on the window at all (134 sessions). The Intake Form had one test row, leaving 40 people, all of whom could be matched to their sessions.
+
+\section{Analysis of mood and fit (RQ1)}
+
+\subsection{Mixed effects model}
+
+For each outcome $y$ (natural fit, liking, relaxation, would listen, and change in arousal) we fitted a linear mixed effects model with a random intercept for each participant:
+\begin{equation}
+y_{ij} = \beta_0 + \beta_1\,\text{Bihag}_{ij} + \beta_2\,\text{Night}_{ij} + \beta_3\,(\text{Bihag}\times\text{Night})_{ij} + u_i + \varepsilon_{ij},
+\label{eq:mixed}
+\end{equation}
+where $i$ indexes participants, $j$ indexes sessions, $u_i \sim \mathcal{N}(0,\sigma_u^2)$ captures each person's general tendency to rate high or low, and $\varepsilon_{ij} \sim \mathcal{N}(0,\sigma^2)$. With Multani in the afternoon as the reference cell, the four cell means are $\beta_0$, $\beta_0+\beta_1$, $\beta_0+\beta_2$ and $\beta_0+\beta_1+\beta_2+\beta_3$. The average difference between aligned and mismatched sessions is then
+\begin{equation}
+\Delta_{\text{align}} = \tfrac{1}{2}\big[(\beta_0) + (\beta_0+\beta_1+\beta_2+\beta_3)\big] - \tfrac{1}{2}\big[(\beta_0+\beta_1) + (\beta_0+\beta_2)\big] = \tfrac{1}{2}\beta_3 .
+\end{equation}
+So the alignment effect is half of the interaction term, and its test is the test of $\beta_3$. This separates alignment from the general effect of each rāga ($\beta_1$) and of each time of day ($\beta_2$). Models were fitted by maximum likelihood with \texttt{statsmodels}. As a check we also compared each person's mean aligned rating with their mean mismatched rating using a paired $t$ test and a Wilcoxon signed rank test, and refitted the model for natural fit with sleepiness and chronotype as covariates.
+
+\subsection{Correcting for several outcomes}
+
+Because we test five outcomes, we adjusted p values with the Holm method, which controls the chance of any false positive across the family of tests while being less conservative than a simple Bonferroni correction.
+
+\subsection{Bayes factors: evidence for no effect}
+
+A non significant p value means only that the data did not show an effect clearly. It does not tell us whether the data support the absence of an effect or are simply too noisy. A Bayes factor answers that directly. It is the ratio of how likely the data are under one hypothesis compared with another:
+\begin{equation}
+\text{BF}_{01} = \frac{p(\text{data} \mid H_0)}{p(\text{data} \mid H_1)}.
+\end{equation}
+A $\text{BF}_{01}$ of 5 means the data are five times more likely if there is no alignment effect than if there is one. By a common convention, values from 1 to 3 are weak evidence, 3 to 10 moderate, and above 10 strong \citep{jeffreys1961}. We computed Bayes factors in two independent ways. The first uses the Bayesian information criterion of the two mixed models with and without the interaction term \citep{wagenmakers2007}:
+\begin{equation}
+\text{BF}_{01} \approx \exp\!\left(\frac{\text{BIC}_1 - \text{BIC}_0}{2}\right), \qquad \text{BIC} = -2\ln \hat{L} + k \ln n,
+\end{equation}
+where $\hat{L}$ is the maximised likelihood, $k$ the number of parameters and $n$ the number of sessions. The second is the default JZS Bayes factor for the paired comparison of each person's aligned and mismatched means \citep{rouder2009}, computed with \texttt{pingouin}. The two approaches make different assumptions, so agreement between them is reassuring.
+
+\section{Analysis of the time guesses (RQ2)}
+\label{sec:circular}
+
+\subsection{Exact hits}
+
+A guess is a hit if it names the rāga's traditional prahar. With eight options, the chance rate is $1/8$, and we tested hit counts with an exact binomial test.
+
+\subsection{Why circular statistics}
+
+Exact hits throw away information. A guess of 6 to 9 PM for Multani (3 to 6 PM) is one prahar off, while a guess of 6 to 9 AM is four prahars off, yet both count as misses. Clock time is also circular: 3 to 6 AM is next to 12 to 3 AM, not far from it. We therefore treated each guess as an angle on the 24 hour circle, placing prahar $k$ (with $k=0$ for 6 to 9 AM up to $k=7$ for 3 to 6 AM) at its centre,
+\begin{equation}
+\theta_k = \frac{2\pi\,(k + \tfrac{1}{2})}{8}.
+\end{equation}
+For $n$ guesses $\theta_1,\dots,\theta_n$ the mean resultant vector has length and direction
+\begin{equation}
+\bar{R} = \frac{1}{n}\sqrt{\Big(\sum_i \cos\theta_i\Big)^2 + \Big(\sum_i \sin\theta_i\Big)^2}, \qquad \bar{\theta} = \operatorname{atan2}\Big(\sum_i \sin\theta_i,\ \sum_i \cos\theta_i\Big).
+\end{equation}
+$\bar{R}$ runs from 0 (guesses spread evenly round the clock) to 1 (all guesses identical), and $\bar{\theta}$ is the average direction, which we convert back to a clock time \citep{fisher1993,zar2010}.
+
+\subsection{Tests}
+
+\paragraph{Rayleigh test.} This asks whether guesses cluster in any direction at all. With $Z = n\bar{R}^2$ and $R_n = n\bar{R}$, the p value is approximately
+\begin{equation}
+p \approx \exp\!\left(\sqrt{1 + 4n + 4(n^2 - R_n^2)} - (1+2n)\right).
+\end{equation}
+
+\paragraph{V test.} This asks the sharper question of whether guesses cluster around a direction fixed in advance, here the rāga's traditional prahar $\mu_0$:
+\begin{equation}
+V = R_n \cos(\bar{\theta} - \mu_0), \qquad u = V\sqrt{2/n},
+\end{equation}
+and $u$ is compared with the standard normal distribution (one sided). It is the most powerful test when the expected direction is known, which is exactly our situation.
+
+\paragraph{Axial test for two opposite clusters.} During the analysis we noticed that guesses piled up at both dawn and dusk, two directions twelve hours apart. A single mean vector hides such a pattern because the two clusters cancel. The standard remedy is to double every angle, which makes opposite directions coincide, and then apply the Rayleigh test to $2\theta_i$ \citep{fisher1993}. A significant result means the guesses cluster along an axis, and halving the doubled mean direction gives that axis. We also tested the share of guesses falling in the two twilight prahars (6 to 9 AM and 6 to 9 PM) against the chance rate of $2/8$ with a one sided binomial test.
+
+\paragraph{Mean angular error.} For each guess we measured the circular distance, in prahars, from the traditional prahar, $e_i = \min\big(|k_i-k_0| \bmod 8,\ 8-(|k_i-k_0| \bmod 8)\big)$. Under random guessing the expected mean error is exactly 2 prahars. We tested the observed mean against 100{,}000 simulated sets of random guesses of the same size.
+
+\subsection{Other checks}
+
+We compared guesses made in the afternoon with guesses made at night with a chi square test (morning, daytime, evening or night) and a permutation test on the difference between the two circular means (20{,}000 permutations). Because the same person guessed both tracks in the afternoon, we compared how often each track was called a morning rāga with an exact McNemar test. The final matching task (two tracks to two slots) was tested against chance with binomial tests (one half for each track, one quarter for both).
+
+\section{Emotions}
+
+For each of the seven emotions we computed each person's mean rating for each rāga and compared the two with a Wilcoxon signed rank test, then applied the Holm correction across the seven emotions. For the figures we report the share of sessions in which an emotion was felt moderately or strongly.
+
+\section{The body clock model (RQ3)}
+\label{sec:bodymodel}
+
+The prahar scheme assumes a day that starts near sunrise. We take a 10 PM to 6 AM sleep, with a midpoint of 2 AM, as the reference day for which the scheme was built. For each participant we estimated the sleep midpoint $m_i$ from the centres of their bedtime and wake time bands (for example, bed at 1 to 2 AM and waking at 8 to 9 AM gives $m_i = 5{:}00$ AM; the open band ``after 2 AM'' was taken as 2 to 3 AM). Their body clock is then shifted by
+\begin{equation}
+s_i = m_i - 2{:}00 \text{ hours},
+\end{equation}
+and the \emph{body time} of a session heard at clock time $c_{ij}$ is
+\begin{equation}
+b_{ij} = (c_{ij} - s_i) \bmod 24 .
+\end{equation}
+For example, a person with a 5 AM midpoint who listens at 11 PM has a body time of 8 PM. We then measured how far each session was, in hours on the circle, from the centre of its rāga's traditional prahar ($c^{*} = $ 4:30 PM for Multani and 10:30 PM for Bihag), once by clock time and once by body time:
+\begin{equation}
+d^{\text{clock}}_{ij} = \delta(c_{ij}, c^{*}), \qquad d^{\text{body}}_{ij} = \delta(b_{ij}, c^{*}), \qquad \delta(x,y) = \min(|x-y| \bmod 24,\ 24 - |x-y| \bmod 24).
+\end{equation}
+If timing matters, ratings should fall as the distance grows. We fitted
+\begin{equation}
+y_{ij} = \gamma_0 + \gamma_1\, d_{ij} + \gamma_2\,\text{Bihag}_{ij} + u_i + \varepsilon_{ij}
+\end{equation}
+separately with clock distance and with body distance, and compared the two slopes $\gamma_1$ and their Bayes factors. A session counts as body aligned if $d^{\text{body}} \le 1.5$ hours, that is, if it falls inside the rāga's prahar on the listener's own clock. Because the reference midpoint of 2 AM is a choice, we repeated the analysis with reference midpoints of 1, 3 and 4 AM. Finally, we asked whether guesses follow the clock or the body by computing the circular correlation \citep{jammalamadaka2001} between each guess and the clock time and body time of listening,
+\begin{equation}
+r_c = \frac{\sum_i \sin(\alpha_i - \bar{\alpha}) \sin(\beta_i - \bar{\beta})}{\sqrt{\sum_i \sin^2(\alpha_i - \bar{\alpha}) \sum_i \sin^2(\beta_i - \bar{\beta})}},
+\end{equation}
+with p values from 5{,}000 permutations.
+
+\section{Listener types (RQ5)}
+
+For each listener we averaged their seven emotion ratings over all sessions, giving a seven number profile. We grouped these profiles with k means clustering for $k = 2$ to 5 and chose the number of groups with the highest mean silhouette score. The silhouette of a listener is $(b-a)/\max(a,b)$, where $a$ is their mean distance to members of their own group and $b$ their mean distance to the nearest other group, so values near 1 mean clear groups and values near 0 mean overlapping ones. For display we projected the profiles onto their first two principal components. We then compared the groups on liking, chronotype and enjoyment of instrumental music with Kruskal Wallis tests. This analysis is exploratory.
+
+\section{Open answers}
+\label{sec:coding}
+
+The two open questions, ``Why that time?'' and ``What did you feel or imagine?'', were coded with a fixed codebook of nine themes (Appendix~\ref{app:codebook}). Each theme is defined by a list of words and word stems, and an answer is tagged with every theme it mentions, so the coding is fully reproducible from the script \texttt{03\_themes.py}. A codebook catches the words people use but can miss meaning, so we also read every answer and quote examples in Chapter~\ref{ch:emotions}. The script writes a coding sheet with blank columns for a second, independent human coder. Once that sheet is filled in, the same script reports Cohen's kappa for each theme,
+\begin{equation}
+\kappa = \frac{p_o - p_e}{1 - p_e},
+\end{equation}
+where $p_o$ is the observed agreement between the two coders and $p_e$ the agreement expected by chance. This second coding is planned and is not part of the results reported here.
+
+\section{Audio analysis (RQ4)}
+\label{sec:audiomethods}
+
+We analysed both recordings with \texttt{librosa} \citep{mcfee2015} at a sample rate of 22{,}050 Hz.
+
+\paragraph{Melody.} The pitch of the flute was tracked frame by frame (about 23 ms per frame) with the probabilistic YIN algorithm \citep{mauch2014}, keeping only frames that were voiced with a probability above 0.7 and above 140 Hz, which keeps tabla strokes out of the melody.
+
+\paragraph{Finding Sa.} Both tracks are by the same artist on the same flute, so we searched for one shared tonic in steps of 10 cents and chose the one that made each track's note profile closest to its own rāga. We checked this choice independently against the drone: the strongest pitch classes in the full mix of both tracks (the tanpura) agreed with the chosen Sa and its fifth.
+
+\paragraph{Note profile.} Each pitch was expressed in cents above Sa, folded into one octave and rounded to the nearest of the twelve swaras, giving the share of time spent on each swara.
+
+\paragraph{Comparing with rāga templates.} For eight rāgas (our two plus Bilawal, Todi, Purvi, Marwa, Yaman and Bhairav) we built a simple template from Bhatkhande's descriptions, giving weight 2 to the vādi and samvādi, 1 to the other notes and 0.5 to notes used only lightly, and normalised each to sum to one. We measured the distance between a track's profile $P$ and a template $Q$ with the Jensen Shannon divergence,
+\begin{equation}
+\text{JSD}(P\,\|\,Q) = \tfrac{1}{2}\,\text{KL}(P\,\|\,M) + \tfrac{1}{2}\,\text{KL}(Q\,\|\,M), \qquad M = \tfrac{1}{2}(P+Q),
+\end{equation}
+where $\text{KL}(P\,\|\,Q) = \sum_k P_k \log_2 (P_k/Q_k)$ is the Kullback Leibler divergence. The JSD is symmetric and runs from 0 (identical) to 1 (no overlap). The templates are rough, so we use the divergences to rank rāgas, not as exact measures.
+
+\paragraph{Percussion.} We separated each track into harmonic and percussive parts with median filtering \citep{fitzgerald2010} and measured the share of energy in the percussive part in every ten second window. A tabla appears as a jump in this share and as a repeating pattern in the autocorrelation of percussive onsets.
+
+\paragraph{Other features.} We also measured loudness (RMS level in dBFS), the number of distinct swaras used in each 30 second window, and the number of stable notes per minute (a pitch held on one swara for at least 120 ms), a simple measure of how slowly the music moves.
+
+\section{Software and reproducibility}
+
+All analyses were done in Python 3 with \texttt{pandas}, \texttt{numpy}, \texttt{scipy}, \texttt{statsmodels}, \texttt{pingouin}, \texttt{scikit-learn}, \texttt{librosa} and \texttt{matplotlib}. The work is split into five scripts that run in order: cleaning, statistics, open answers, audio and figures. Random seeds are fixed. Every number in Chapters~\ref{ch:participants} to~\ref{ch:audio} is written by the scripts to a single results file, and every figure is drawn by a script. Appendix~\ref{app:repro} explains how to rerun everything from the raw data, which is shared without roll numbers.

@@ -1,0 +1,103 @@
+\chapter{How the Project Evolved}
+\label{ch:evolution}
+
+The study we finally ran is quite different from the one we first proposed. Every change was made for a reason, usually after feedback from the instructor or after seeing our own data, and we think the story of these changes is part of what we learnt. This chapter traces it sprint by sprint. Figure~\ref{fig:timeline} gives an overview.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=0.35cm, every node/.style={font=\small},
+  box/.style={draw=accent, rounded corners=2pt, align=left, text width=10.6cm, inner sep=5pt, fill=white},
+  lab/.style={align=right, text width=2.6cm, font=\small\bfseries}]
+\node[box] (s1) {Many ideas; human listening experiments chosen; Topic 6 sketched: a morning rāga and a night rāga, aligned and mismatched groups.};
+\node[lab, left=0.3cm of s1] {Sprint 1};
+\node[box, below=of s1] (s2) {Full proposal: three slots (morning, evening, night), three rāgas (Ahir Bhairav, Puriya Dhanashri, Darbari or Malkauns), heart rate, 3 by 3 Latin square, about 48 people.};
+\node[lab, left=0.3cm of s2] {Sprint 2};
+\node[box, below=of s2] (s3) {Instructor: drop the 7 AM slot. Rāgas changed to Multani and Bihag; every person does all four sessions; heart rate dropped; forms built; 70 responses on the first day.};
+\node[lab, left=0.3cm of s3] {Sprint 3};
+\node[box, below=of s3] (mid) {74 session responses and 36 intake forms presented. Feedback: every person has their own body clock, and it differs from a few years ago.};
+\node[lab, left=0.3cm of mid] {Mid review};
+\node[box, below=of mid] (s4) {First analysis: 77 responses from 38 listeners. No afternoon difference, guesses at chance, only 8 night responses. Readings on body clocks and on the history of the rule. First website.};
+\node[lab, left=0.3cm of s4] {Sprint 4};
+\node[box, below=of s4] (fin) {Night data collected; 112 sessions analysed; body clock model; circular statistics; Bayes factors; audio analysis; listener types; website extended.};
+\node[lab, left=0.3cm of fin] {Final};
+\foreach \a/\b in {s1/s2,s2/s3,s3/mid,mid/s4,s4/fin} \draw[-{Stealth}, accent] (\a.south) -- (\b.north);
+\end{tikzpicture}
+\caption{How the project changed from the first sprint to the final report.}
+\label{fig:timeline}
+\end{figure}
+
+\section{Sprint 1: choosing a direction}
+
+Our first proposal listed several ideas. We dropped a hardware heart rate and blood pressure device because accurate sensors need medical grade calibration that was beyond our course timeline. We dropped an experiment on plant growth because plants grow too slowly to measure within a semester. We chose human listening experiments, because they work directly with people, give data quickly and need no special equipment. Within that, we sketched six topics: familiar against new songs, music and memory, listening alone against in a group, unfamiliar rhythms, personality and music choice, and time specific rāgas. Topic 6 proposed a morning rāga and a late night rāga, two time windows (7:00 to 8:30 AM and 10:30 PM to midnight), and two groups, one hearing each rāga at its time and one hearing them swapped. We asked three things: a mood rating, a natural fit rating and a blind guess of the time. All three survived to the end.
+
+\section{Sprint 2: the full proposal}
+
+In Sprint 2 we developed Topic 6 into a full proposal called Chrono Rāga \citep{sprint2}. We extended it to all three broad periods that Hindustani time theory distinguishes: morning, evening and night. The plan was three rāgas (Ahir Bhairav for the morning, Puriya Dhanashri for dusk, and Darbari Kanada or Malkauns for the night), three sessions on three different days, and a 3 by 3 Latin square with about sixteen people in each of three rotation groups. We had three hypotheses: aligned listening would feel calmer (H1), heart rate would change less (H2), and blind time guesses would beat chance (H3). The proposal also set out the health relevance, from anxiety care to student sleep, that we described in Chapter~\ref{ch:intro}.
+
+\section{Sprint 3: the design meets reality}
+
+\subsection{Instructor feedback}
+
+When we discussed the proposal with Prof. Saroja she advised us to remove the morning session. A 7 AM slot was the one students were least likely to attend, and an unreliable slot would have weakened the whole design. This led to a chain of connected changes, summarised in Table~\ref{tab:changes}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{How the main design choices changed.}
+\label{tab:changes}
+\begin{tabularx}{\textwidth}{lLLL}
+\toprule
+Aspect & Proposal (Sprint 2) & First revision (Sprint 3) & Final design\\
+\midrule
+Time slots & Morning, evening, night & Afternoon, night & Afternoon (3 to 6 PM), night (9 PM to 12 AM)\\
+Rāgas & Ahir Bhairav, Puriya Dhanashri, Darbari or Malkauns & Bhimpalasi, Malkauns & Multani, Bihag\\
+Sessions per person & Three & Two & Four (both tracks in both slots)\\
+Design & 3 by 3 Latin square, between groups & 2 by 2 Latin square, between groups & 2 by 2, fully within each person\\
+Heart rate & Yes & Yes & Dropped\\
+Final matching task & Three tracks to three times & Two tracks to two times & Two tracks to two times (chance 1 in 2)\\
+Time guess & Open & Eight fixed options & Eight fixed options (chance 1 in 8)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Choosing the rāgas}
+
+Our first replacement pair was Bhimpalasi for the afternoon and Malkauns for the night. Meet dropped this pair for three reasons. Sources disagree about Bhimpalasi's time, with some placing it at 12 to 3 PM and others in the late afternoon. It shares komal Ga and Ni with Malkauns, so the two tracks would have sounded quite similar. And Malkauns belongs to 12 to 3 AM, which is too late to expect students to attend reliably. Pilu, Patdeep and Madhuvanti were also considered for the afternoon, but Pilu is often treated as a rāga for any time, and the other two sit partly outside the slot depending on the source.
+
+We settled on Multani and Bihag. Multani is clearly placed in the fourth prahar of the day and is the rāga Bhatkhande sees as leading the afternoon into the sunset scales. Bihag belongs to 9 PM to midnight, a night session students could actually attend. The two rāgas differ clearly in their notes, and both are available as bansuri recordings by Pt. Hariprasad Chaurasia, so the artist and instrument stay the same. Both prahars were checked against Bhatkhande's \emph{Kramik Pustak Malika} \citep{bhatkhande1,bhatkhande2} and Clarke \citep{clarke2024}.
+
+\subsection{Moving to a fully within person design}
+
+Instead of splitting people into an aligned group and a mismatched group, we asked every participant to hear both tracks in both slots. Each person is then their own control, which removes differences between people from the comparison and gives more statistical power for the same number of participants. The cost was four sessions per person instead of two, which later made the night sessions the hardest part of data collection.
+
+\subsection{Dropping heart rate}
+
+We removed the heart rate hypothesis. Measuring pulse reliably for every participant, especially in unsupervised late night sessions, was not feasible, and the trial by Kunikullaya and colleagues showed that rāga effects on heart rate are only two to three beats per minute \citep{kunikullaya2022}. Manual counts would have added more noise than information. Later, to fit the session into a class period, we also removed the after listening pleasantness question, keeping the after listening arousal rating.
+
+\subsection{Building the forms and the first data}
+
+Poojitha built both Google Forms with a Google Apps Script, so that every question type, scale and rule was exactly as designed, with input checks and a final reflection page that opened only in the fourth session. Siddharth and Poojitha designed the questions together. Meet prepared the recordings. On the first day of data collection, 1 October 2026, we collected 70 session responses in class.
+
+\section{The mid project review}
+
+At the review we presented 74 session responses, 36 intake forms and the first afternoon results. The comment that most changed our project was that every person has their own circadian rhythm, and that this differs from a few years ago. We took this in three directions. Poojitha analysed chronotype and sleep timing and read about how light and screens delay the body clock. Meet read about how the rāga time rule itself came about and how fixed it really is. And we decided to define alignment in two ways, by the clock and by each person's own body time, which became Chapter~\ref{ch:bodyclock}.
+
+\section{Sprint 4: the first results}
+
+After cleaning, Sprint 4 analysed 77 responses from 38 listeners \citep{sprint4}. In the afternoon, Multani (aligned) and Bihag (mismatched) received almost identical ratings. Blind guesses were at chance, with Multani heard mostly as a sunset rāga and Bihag mostly as a morning one. Bihag felt more peaceful and sleepy, and Multani more sad and tense. Only eight night responses had come in, so the main aligned against mismatched test was not yet possible. We listed the limits honestly: Multani was always heard first in the afternoon, rāga and alignment were mixed within one slot, several listeners mentioned tabla in what should have been an ālāp, and the night sample was tiny. In the same sprint Meet built the first version of the Samay Chakra website.
+
+\section{After Sprint 4: what we did for this report}
+
+We set ourselves five tasks for the final phase, each answering a limit or a question from Sprint 4.
+
+\begin{enumerate}
+\item \textbf{Collect the night sessions.} We followed up with every participant who had finished the afternoon pair. The number of valid night sessions rose from 8 to 37 under the planned window, and to 49 if sessions up to 3 AM are allowed (Chapter~\ref{ch:participants}).
+\item \textbf{Run the planned test properly.} With night data in, we could finally fit the mixed model of track by slot that separates alignment from the general effect of each rāga and each time of day (Chapter~\ref{ch:h1}).
+\item \textbf{Say something useful about a null result.} A non significant p value cannot show that there is no effect. We added Bayes factors, which can (Chapter~\ref{ch:methods}).
+\item \textbf{Score the guesses properly.} Clock times lie on a circle, so we replaced simple hit counts with circular statistics (Chapter~\ref{ch:h2}).
+\item \textbf{Check the recordings and the body clock.} We analysed the audio to test the tabla reports and to see which notes listeners actually heard (Chapter~\ref{ch:audio}), and we built the body clock model promised after the mid review (Chapter~\ref{ch:bodyclock}).
+\end{enumerate}
+
+\section{What we learnt from the changes}
+
+Looking back, three lessons stand out. First, practical constraints shape a study as much as theory does: the morning slot looked essential on paper and would have sunk the project in practice. Second, every simplification has a cost that appears later. Moving to four sessions per person gave statistical power but made the night sessions slow to collect, and keeping Track A first in the afternoon made the forms simple but mixed order with rāga. Third, feedback that seems like a side comment can become a central idea. The remark about individual body clocks turned into one of the most interesting analyses in this report.
