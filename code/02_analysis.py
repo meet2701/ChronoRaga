@@ -381,3 +381,9 @@ q = s[(s.full_listen == "Yes") & (s.heard_before != "Yes")]
 h1(q, "quality")
 R["sessions"]["quality_n"] = int(len(q))
 json.dump(R, open("results/results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+
+# Sprint 4 lead re-checked: later sleepers less sleepy in the afternoon?
+a_ = s[s.slot == "afternoon"]
+r_ = stats.spearmanr(a_.sleep_mid, a_.sleepy_pre, nan_policy="omit")
+R["chrono"]["aft_sleepy_vs_mid"] = [round(float(r_[0]), 3), round(float(r_[1]), 3)]
+json.dump(R, open("results/results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
