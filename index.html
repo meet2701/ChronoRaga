@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samay Chakra: the time cycle of rāgas</title>
+<meta name="description" content="An interactive guide to Samay Chakra, the Hindustani time cycle of rāgas, with a personal body clock prahar, a listening game and the findings of the Chrono Rāga study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
@@ -166,6 +167,35 @@ footer{margin-top:3rem;font-size:.88rem;color:var(--ink-soft);max-width:75ch}
 footer a{color:var(--ink)}
 footer ul{padding-left:1.1rem;margin:.4rem 0 0}
 
+
+.tools{margin-top:3.5rem;border-top:1px solid var(--rule);padding-top:2rem}
+.tools h2{font-family:"Yatra One","Hind",serif;font-weight:400;font-size:1.6rem;margin:0 0 .3rem}
+.tools > p{margin:.2rem 0 0;color:var(--ink-soft);max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end}
+.row label{display:flex;flex-direction:column;font-size:.9rem;color:var(--ink-soft);gap:.2rem}
+select,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:.35rem .6rem}
+.btn{cursor:pointer;background:var(--surface)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{margin-top:.8rem}
+.result b{font-weight:600}
+.result a,.tools a{color:var(--ink)}
+.play{margin-top:.6rem}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-top:.7rem}
+.grid8 .btn{font-size:.85rem;padding:.4rem .3rem;line-height:1.25}
+.grid8 .btn.right{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
+.grid8 .btn.wrong{background:#b0413e;color:#fff;border-color:#b0413e}
+.score{font-size:.92rem;color:var(--ink-soft);margin-top:.6rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem 2rem;margin-top:1rem}
+.facts h3{margin:0;font-size:1.02rem;font-weight:600}
+.facts p{margin:.2rem 0 0;color:var(--ink-soft)}
+.bar{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin:.25rem 0}
+.bar span.l{width:9.5rem;color:var(--ink-soft)}
+.bar span.b{height:.8rem;background:var(--accent);border-radius:3px}
+.body-needle{stroke-dasharray:5 4}
+@media (max-width:560px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media (max-width:860px){
   .stage{grid-template-columns:1fr;gap:1.5rem}
   .panel{min-height:0}
@@ -241,6 +271,61 @@ footer ul{padding-left:1.1rem;margin:.4rem 0 0}
       <h3>Emphasis matters too</h3>
       <p>Bhupali (evening) and Deshkar (morning) use the same notes going up and down. What separates them is which notes they dwell on. So the scale alone does not always decide the time.</p>
     </div>
+  </section>
+
+  <section class="tools" id="personal">
+    <h2>Your personal prahar</h2>
+    <p>The prahar chart was made for a day that starts near sunrise, with sleep from about 10 PM to 6 AM. Many of us now sleep much later. Tell us when you usually sleep, and the wheel above will show a second, dashed needle: where you are in your own day, by your body clock.</p>
+    <div class="card">
+      <div class="row">
+        <label>Usual bedtime
+          <select id="bedSel">
+            <option value="21.5">9 to 10 PM</option><option value="22.5" selected>10 to 11 PM</option><option value="23.5">11 PM to 12 AM</option>
+            <option value="24.5">12 to 1 AM</option><option value="25.5">1 to 2 AM</option><option value="26.5">2 to 3 AM</option><option value="27.5">after 3 AM</option>
+          </select></label>
+        <label>Usual wake-up time
+          <select id="wakeSel">
+            <option value="5.5">before 6 AM</option><option value="6.5" selected>6 to 7 AM</option><option value="7.5">7 to 8 AM</option>
+            <option value="8.5">8 to 9 AM</option><option value="9.5">9 to 10 AM</option><option value="10.5">after 10 AM</option>
+          </select></label>
+        <button class="btn primary" type="button" id="bodyBtn">Show my body clock</button>
+        <button class="btn" type="button" id="bodyClear">Hide it</button>
+      </div>
+      <div class="result" id="bodyResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="tools" id="guess">
+    <h2>Guess the hour</h2>
+    <p>Listen to a rāga's notes going up and coming down, played over a tanpura drone, without its name. Which part of the day do you think it belongs to? The sound is made by your browser from the notes on this page, so it is a sketch of the rāga, not a performance.</p>
+    <div class="card">
+      <div class="row">
+        <button class="btn primary" type="button" id="gPlay">Play a rāga</button>
+        <button class="btn" type="button" id="gAgain" disabled>Hear it again</button>
+        <button class="btn" type="button" id="gStop">Stop</button>
+      </div>
+      <div class="grid8" id="gOptions"></div>
+      <div class="result" id="gResult" aria-live="polite"></div>
+      <div class="score" id="gScore"></div>
+    </div>
+  </section>
+
+  <section class="tools" id="study">
+    <h2>What our study found</h2>
+    <p>Chrono Rāga was a student project in the Music Workshop course at IIIT Hyderabad (2026). Forty students, almost all with no training in Hindustani music, listened to Rāga Multani (a 3 to 6 PM rāga) and Rāga Bihag (a 9 PM to 12 AM rāga), each in an afternoon session and again in a night session, without being told what the study was about.</p>
+    <div class="facts">
+      <div><h3>The right hour did not feel better</h3><p>Hearing a rāga at its traditional time did not make it feel more natural, more liked or more relaxing than hearing it at the wrong time.</p></div>
+      <div><h3>Nobody could name the exact prahar</h3><p>Blind guesses of the exact prahar were right 16 times out of 112, about what random guessing gives.</p></div>
+      <div><h3>But people heard twilight</h3><p>58% of all guesses fell at dawn or dusk, more than twice what chance would give. Slow, calm, devotional music seemed to belong to the edges of the day.</p></div>
+      <div><h3>Your body clock did not change it</h3><p>Our listeners' days ran about 2.6 hours later than the chart assumes. Using each person's own body time did not reveal a hidden effect either.</p></div>
+      <div><h3>The notes mattered</h3><p>The Multani recording used tivra Ma, the note Bhatkhande saw as a signpost between day and night, and listeners placed it near its own hours. The Bihag recording barely used Ma, and its guesses were spread out.</p></div>
+      <div><h3>Both tracks calmed people</h3><p>At any hour, five minutes of slow bansuri with a tanpura lowered arousal and left three in four listeners more relaxed.</p></div>
+    </div>
+    <div class="card">
+      <b>Where the 112 guesses went</b>
+      <div id="guessBars" style="margin-top:.5rem"></div>
+    </div>
+    <p style="margin-top:1rem">Our takeaway: for modern listeners without training, the music itself matters far more than the clock. If you use rāgas to unwind, choose the music for how it makes you feel, and go by your own day rather than the chart.</p>
   </section>
 
   <footer>
@@ -474,6 +559,13 @@ const needle = el("g", {"pointer-events":"none"});
 const needleLine = el("line", {stroke:"var(--needle)", "stroke-width":2.5, "stroke-linecap":"round"}, needle);
 const needleDot = el("circle", {r:5, fill:"var(--needle)", stroke:"var(--bg)", "stroke-width":2}, needle);
 
+
+// body-clock needle (dashed), hidden until the visitor sets a sleep schedule
+const bodyNeedle = el("g", {"pointer-events":"none", style:"display:none"});
+const bodyLine = el("line", {stroke:"var(--accent)", "stroke-width":2.5, "stroke-linecap":"round", class:"body-needle"}, bodyNeedle);
+const bodyDot = el("circle", {r:5, fill:"var(--accent)", stroke:"var(--bg)", "stroke-width":2}, bodyNeedle);
+let bodyShift = null;
+
 function prahar(hour){
   const h = hour < 6 ? hour + 24 : hour;
   return PRAHARS.find(p => h >= p.start && h < p.end);
@@ -489,6 +581,14 @@ function updateNow(){
   const parts = p.name.split(" of the ");
   nowTitle1.textContent = parts[0];
   nowTitle2.textContent = "of the " + parts[1];
+  if (bodyShift !== null){
+    const bh = ((h - bodyShift) % 24 + 24) % 24;
+    const [a1,b1] = pt(r + 4, bh), [a2,b2] = pt(R + 6, bh);
+    bodyLine.setAttribute("x1", a1); bodyLine.setAttribute("y1", b1);
+    bodyLine.setAttribute("x2", a2); bodyLine.setAttribute("y2", b2);
+    bodyDot.setAttribute("cx", a2); bodyDot.setAttribute("cy", b2);
+    bodyNeedle.style.display = "";
+  } else bodyNeedle.style.display = "none";
 }
 updateNow();
 setInterval(updateNow, 60000);
@@ -567,6 +667,160 @@ function select(id){
   });
   if (window.innerWidth <= 860) panel.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 }
+
+// ---------- personal prahar ----------
+function fmtHour(x){
+  x = ((x % 24) + 24) % 24;
+  let hh = Math.floor(x), mm = Math.round((x - hh) * 60);
+  if (mm === 60){ hh = (hh + 1) % 24; mm = 0; }
+  const ap = hh < 12 ? "AM" : "PM"; const h12 = hh % 12 === 0 ? 12 : hh % 12;
+  return `${h12}:${String(mm).padStart(2,"0")} ${ap}`;
+}
+function applyBody(save){
+  const bed = parseFloat(document.getElementById("bedSel").value);
+  const wake = parseFloat(document.getElementById("wakeSel").value) + 24;
+  const mid = ((bed + wake) / 2) % 24;
+  bodyShift = mid - 2;
+  if (save){ try { localStorage.setItem("cr_sleep", JSON.stringify({bed, wake: wake - 24})); } catch(e){} }
+  updateNow();
+  svg.appendChild(bodyNeedle);
+  const d = new Date(); const h = d.getHours() + d.getMinutes() / 60;
+  const bh = ((h - bodyShift) % 24 + 24) % 24;
+  const pc = prahar(h), pb = prahar(bh);
+  const shiftTxt = Math.abs(bodyShift) < 0.25 ? "almost the same as the chart's day" :
+    `${Math.abs(bodyShift).toFixed(1)} hours ${bodyShift > 0 ? "later" : "earlier"} than the chart's day`;
+  const late = 22.5 - bodyShift;
+  document.getElementById("bodyResult").innerHTML =
+    `<p>Your sleep midpoint is about <b>${fmtHour(mid)}</b>, so your day runs ${shiftTxt}.</p>
+     <p>By the clock it is the <b>${pc.name}</b>. By your body it is about ${fmtHour(bh)}, the <b>${pb.name}</b> (dashed needle).</p>
+     <p>For you, a 10:30 PM listening session falls at about ${fmtHour(late)} of your own day, in the ${prahar(((late%24)+24)%24).name}. In our study the average student's day ran 2.6 hours later than the chart, yet using body time did not change how much people enjoyed a rāga.</p>`;
+}
+document.getElementById("bodyBtn").addEventListener("click", () => applyBody(true));
+document.getElementById("bodyClear").addEventListener("click", () => {
+  bodyShift = null; updateNow(); document.getElementById("bodyResult").innerHTML = "";
+  try { localStorage.removeItem("cr_sleep"); } catch(e){}
+});
+try {
+  const saved = JSON.parse(localStorage.getItem("cr_sleep") || "null");
+  if (saved){ document.getElementById("bedSel").value = String(saved.bed); document.getElementById("wakeSel").value = String(saved.wake); applyBody(false); }
+} catch(e){}
+
+// ---------- sound: tanpura drone and a soft flute-like tone ----------
+let ctx = null, master = null, playing = [];
+const SA = 261.63;
+const SEMI = {S:0, r:1, R:2, g:3, G:4, M:5, "M′":6, P:7, d:8, D:9, n:10, N:11};
+function parseNotes(str){
+  return str.split(/\s+/).filter(Boolean).map(tok => {
+    let oct = 0, t = tok.normalize("NFD");
+    if (t.includes("̣")) oct = -1;
+    if (t.includes("̇")) oct = 1;
+    t = t.replace(/[̣̇]/g, "").replace("'", "′");
+    const key = t.startsWith("M′") ? "M′" : t[0];
+    return (key in SEMI) ? SEMI[key] + 12 * oct : null;
+  }).filter(x => x !== null);
+}
+function audio(){
+  if (!ctx){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+function stopAll(){
+  playing.forEach(n => { try { n.stop(); } catch(e){} }); playing = [];
+}
+function drone(t0, dur){
+  // tanpura: Pa (lower), Sa, Sa, Sa (lower), plucked in a slow cycle
+  const notes = [-5, 0, 0, -12];
+  for (let t = t0, i = 0; t < t0 + dur; t += 0.9, i++){
+    const f = SA * Math.pow(2, notes[i % 4] / 12);
+    [1, 2, 3, 4, 5].forEach((hn, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f * hn; o.type = "sine";
+      const a = 0.05 / (k + 1);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 3.2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.3); playing.push(o);
+    });
+  }
+}
+function flute(semi, t, dur){
+  const f = SA * 2 * Math.pow(2, semi / 12) / 2;
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+  const lfo = ctx.createOscillator(), lg = ctx.createGain();
+  o.type = "sine"; o.frequency.value = f * 2; o2.type = "triangle"; o2.frequency.value = f * 2;
+  lfo.frequency.value = 5; lg.gain.value = f * 0.006; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+  const g2 = ctx.createGain(); g2.gain.value = 0.25; o2.connect(g2); g2.connect(g); o.connect(g);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.08);
+  g.gain.setValueAtTime(0.16, t + dur - 0.08); g.gain.linearRampToValueAtTime(0, t + dur);
+  g.connect(master);
+  [o, o2, lfo].forEach(n => { n.start(t); n.stop(t + dur + 0.05); playing.push(n); });
+}
+function playRaga(name){
+  const s = SWARAS[name]; if (!s || !s.aroh) return 0;
+  audio(); stopAll();
+  const up = parseNotes(s.aroh), down = parseNotes(s.avroh);
+  const t0 = ctx.currentTime + 0.1, step = 0.55;
+  let t = t0 + 1.8;
+  up.forEach((n, i) => { const d = i === up.length - 1 ? step * 2 : step; flute(n, t, d); t += d; });
+  t += 0.3;
+  down.forEach((n, i) => { const d = i === down.length - 1 ? step * 2.6 : step; flute(n, t, d); t += d; });
+  drone(t0, t - t0 + 1.5);
+  return t - t0;
+}
+document.getElementById("gStop").addEventListener("click", stopAll);
+
+// play buttons inside each prahar panel
+const _swaraHTML = swaraHTML;
+swaraHTML = function(name){
+  const base = _swaraHTML(name);
+  if (!SWARAS[name] || !SWARAS[name].aroh) return base;
+  return base + `<button class="btn play" type="button" onclick="playRaga('${name.replace(/'/g, "\\'")}')">Play ${name} over a tanpura</button>`;
+};
+
+// ---------- guess the hour ----------
+const RAGA_PRAHAR = {};
+PRAHARS.forEach((p, i) => p.ragas.forEach(n => { if (SWARAS[n] && SWARAS[n].aroh) RAGA_PRAHAR[n] = i; }));
+const POOL = Object.keys(RAGA_PRAHAR);
+let current = null, answered = false, tries = 0, right = 0, twilight = 0;
+const opts = document.getElementById("gOptions");
+PRAHARS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn"; b.textContent = p.time; b.dataset.i = i; b.disabled = true;
+  b.addEventListener("click", () => answer(i, b));
+  opts.appendChild(b);
+});
+function newRound(){
+  let pick; do { pick = POOL[Math.floor(Math.random() * POOL.length)]; } while (POOL.length > 1 && pick === current);
+  current = pick; answered = false;
+  opts.querySelectorAll("button").forEach(b => { b.disabled = false; b.classList.remove("right", "wrong"); });
+  document.getElementById("gAgain").disabled = false;
+  document.getElementById("gResult").innerHTML = "Listening... then choose a time.";
+  playRaga(current);
+}
+function answer(i, btn){
+  if (answered || !current) return;
+  answered = true; tries++;
+  const k = RAGA_PRAHAR[current], p = PRAHARS[k];
+  if (i === 0 || i === 4) twilight++;
+  opts.querySelectorAll("button").forEach(b => { b.disabled = true; if (+b.dataset.i === k) b.classList.add("right"); });
+  if (i === k) right++; else btn.classList.add("wrong");
+  document.getElementById("gResult").innerHTML = `It was <b>Rāga ${current}</b>, traditionally sung in the <b>${p.name}</b> (${p.time}). ${i === k ? "You got it." : ""} <a href="#${p.id}">Read about this prahar</a>.`;
+  document.getElementById("gPlay").textContent = "Play another rāga";
+  document.getElementById("gScore").textContent =
+    `You: ${right} right out of ${tries} (random guessing would give about ${(tries / 8).toFixed(1)}). ` +
+    `Dawn or dusk guesses: ${twilight} of ${tries}. In our study, students named the exact prahar 14% of the time and chose dawn or dusk 58% of the time.`;
+}
+document.getElementById("gPlay").addEventListener("click", newRound);
+document.getElementById("gAgain").addEventListener("click", () => { if (current) playRaga(current); });
+
+// ---------- study bars ----------
+const GUESSES = [["6 to 9 AM",34],["9 AM to 12 PM",3],["12 to 3 PM",9],["3 to 6 PM",9],["6 to 9 PM",31],["9 PM to 12 AM",12],["12 to 3 AM",7],["3 to 6 AM",7]];
+const gb = document.getElementById("guessBars");
+GUESSES.forEach(([lab, n]) => {
+  gb.insertAdjacentHTML("beforeend", `<div class="bar"><span class="l">${lab}</span><span class="b" style="width:${n * 6}px"></span><span>${n}</span></div>`);
+});
 
 svg.appendChild(needle);
 const start = (location.hash || "").slice(1);
